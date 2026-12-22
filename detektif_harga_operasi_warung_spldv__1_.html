@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPLDV Kontekstual: Dari Struk Belanja ke Solusi Aljabar</title>
+    
+    <!-- Google Fonts: Poppins, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#090d16',
+                        darkCard: '#0f172a',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'glow-sky': '0 0 25px -5px rgba(56, 189, 248, 0.4)',
+                        'glow-cyan': '0 0 35px -5px rgba(34, 211, 238, 0.5)',
+                        'glow-emerald': '0 0 35px -5px rgba(16, 185, 129, 0.45)',
+                        'glow-amber': '0 0 35px -5px rgba(251, 191, 36, 0.45)',
+                        'glow-rose': '0 0 35px -5px rgba(244, 63, 94, 0.45)',
+                        'glow-lg': '0 0 50px -10px rgba(56, 189, 248, 0.3)',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'pop-in': 'popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'shake': 'shakeAnim 0.4s cubic-bezier(.36,.07,.19,.97) both',
+                        'float-up': 'floatUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'bounce-in': 'bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.92) translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        shakeAnim: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
+                        },
+                        floatUp: {
+                            '0%': { opacity: '1', transform: 'translateY(0) scale(0.8)' },
+                            '30%': { opacity: '1', transform: 'translateY(-18px) scale(1.15)' },
+                            '100%': { opacity: '0', transform: 'translateY(-48px) scale(1)' }
+                        },
+                        bounceIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.3)' },
+                            '50%': { opacity: '1', transform: 'scale(1.08)' },
+                            '70%': { transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Glassmorphism & Receipt Styling -->
+    <style>
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 85% 30%, rgba(34, 211, 238, 0.07) 0%, transparent 42%);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+        }
+
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-hover:hover {
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 12px 32px -10px rgba(56, 189, 248, 0.32);
+            transform: translateY(-6px);
+        }
+
+        .glass-nav {
+            background: rgba(9, 13, 22, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 50%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .receipt-card {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border: 1px dashed rgba(56, 189, 248, 0.35);
+            position: relative;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.35);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(56, 189, 248, 0.65);
+        }
+
+        .item-eliminated {
+            opacity: 0.35;
+            filter: grayscale(100%);
+            position: relative;
+            transform: scale(0.92);
+            transition: all 0.4s ease;
+        }
+
+        /* Manual Strike-Through Slash Effect for Vertical Elimination */
+        .term-cancelled {
+            position: relative;
+            color: #64748b !important;
+            transition: all 0.3s ease;
+        }
+        .term-cancelled::after {
+            content: '';
+            position: absolute;
+            left: -6%;
+            right: -6%;
+            top: 50%;
+            height: 3px;
+            background: #f43f5e;
+            box-shadow: 0 0 10px rgba(244, 63, 94, 0.85);
+            transform: rotate(-12deg);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="selection:bg-sky-500 selection:text-white">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-cyan-400 p-0.5 shadow-glow-sky group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-darkBg rounded-[10px] flex items-center justify-center">
+                            <i data-lucide="receipt" class="w-6 h-6 text-sky-400"></i>
+                        </div>
+                    </div>
+                    <span class="font-heading font-extrabold text-xl sm:text-2xl tracking-tight gradient-text">
+                        SPLDV <span class="text-white">Kontekstual</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-300">
+                    <a href="#keunggulan" class="hover:text-sky-400 transition-colors">Keunggulan</a>
+                    <a href="#cara-bermain" class="hover:text-sky-400 transition-colors">Cara Bermain</a>
+                    <a href="#game-section" class="hover:text-sky-400 transition-colors text-sky-300 font-semibold flex items-center gap-1.5">
+                        <i data-lucide="gamepad-2" class="w-4 h-4"></i> Arena Simulasi
+                    </a>
+                    <a href="#untuk-siapa" class="hover:text-sky-400 transition-colors">Untuk Siapa</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center">
+                    <a href="#game-section" class="relative group px-6 py-2.5 rounded-full font-semibold text-sm text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-400 to-blue-500 shadow-glow-sky hover:shadow-glow-cyan hover:scale-105 active:scale-95 transition-all">
+                        <span class="relative z-10 flex items-center gap-2 font-heading font-bold">
+                            <i data-lucide="play" class="w-4 h-4 fill-current"></i> Mulai Simulasi
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card border-x-0 border-b border-sky-500/20 px-4 pt-3 pb-6 space-y-3">
+            <a href="#keunggulan" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:text-sky-400">Keunggulan</a>
+            <a href="#cara-bermain" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:text-sky-400">Cara Bermain</a>
+            <a href="#game-section" class="mobile-link block px-3 py-2 rounded-lg text-base font-semibold text-sky-400">Arena Simulasi</a>
+            <a href="#untuk-siapa" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:text-sky-400">Untuk Siapa</a>
+            <div class="pt-2">
+                <a href="#game-section" class="mobile-link block w-full py-3 rounded-xl font-heading font-bold text-center text-slate-950 bg-gradient-to-r from-sky-400 to-cyan-400 shadow-glow-sky">
+                    Mulai Simulasi
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-sky-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/3 right-10 w-[300px] h-[300px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center space-y-6 max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border-sky-400/30 text-sky-300 text-xs sm:text-sm font-medium shadow-sm animate-pulse-slow">
+                    <span>💡 Belajar Eliminasi SPLDV dari Masalah Nyata!</span>
+                </div>
+
+                <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.15]">
+                    Dari Cerita &amp; Struk Belanja ke Solusi Aljabar: <span class="gradient-text">Pahami Konsep Eliminasi Tanpa Menghafal Rumus!</span>
+                </h1>
+
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+                    Bangun jembatan pemahaman dari <strong>benda konkret sehari-hari</strong> (kantin, alat tulis, tiket wahana, hingga parkir) menuju <strong>model persamaan linear dua variabel</strong>. Gandakan paket, hilangkan barang yang sama, dan temukan harga satuannya!
+                </p>
+
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#game-section" class="w-full sm:w-auto px-8 py-4 rounded-xl font-heading font-bold text-base text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-400 to-blue-500 shadow-glow-cyan hover:shadow-glow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-5 h-5 fill-current"></i> Mulai Simulasi Sekarang
+                    </a>
+                    <a href="#cara-bermain" class="w-full sm:w-auto px-8 py-4 rounded-xl font-heading font-semibold text-base text-sky-300 glass-card hover:bg-sky-500/10 hover:border-sky-400/50 transition-all flex items-center justify-center gap-2">
+                        Cara Bermain <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GAME ARENA SECTION -->
+    <section id="game-section" class="py-12 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+                <span class="text-sky-400 font-semibold text-xs sm:text-sm uppercase tracking-wider">🛒 Warung Eliminasi SPLDV: Dari Struk ke Solusi</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white">
+                    Arena Eksplorasi <span class="gradient-text">Konseptual &amp; Visual</span>
+                </h2>
+                <p class="text-slate-400 text-xs sm:text-sm">
+                    Ikuti 3 tahap berurutan: <strong>(1) Pemodelan Struk</strong> → <strong>(2) Eliminasi Visual Barang</strong> → <strong>(3) Penentuan Harga Satuan</strong>.
+                </p>
+            </div>
+
+            <!-- 1. SETUP LOBBY CARD -->
+            <div id="game-setup-card" class="glass-card max-w-3xl mx-auto rounded-3xl p-6 sm:p-8 border-sky-400/30 shadow-2xl mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-6">
+                    <div>
+                        <h3 class="font-heading font-bold text-xl text-white flex items-center gap-2">
+                            <i data-lucide="settings-2" class="w-6 h-6 text-sky-400"></i> Pengaturan Mode &amp; Level Kasus
+                        </h3>
+                        <p class="text-slate-300 text-xs sm:text-sm mt-1">Pilih latihan mandiri (Solo) atau kompetisi kelompok (2 - 4 Tim).</p>
+                    </div>
+                    <button type="button" onclick="toggleAudio()" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-sky-400 text-sky-300 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                        <i data-lucide="volume-2" id="audio-icon" class="w-4 h-4"></i>
+                        <span id="audio-label">Suara Aktif</span>
+                    </button>
+                </div>
+
+                <!-- Select Game Mode -->
+                <div class="mb-6">
+                    <label class="block text-xs font-semibold text-sky-300 uppercase tracking-wider mb-2.5">1. Pilih Mode Bermain:</label>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <button type="button" id="mode-solo-btn" onclick="setGameMode('solo')" class="p-4 rounded-2xl border-2 border-sky-400 bg-sky-500/15 text-left transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-heading font-bold text-white text-base flex items-center gap-2">
+                                    <i data-lucide="user" class="w-5 h-5 text-sky-400"></i> Mode Solo (Latihan)
+                                </span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-400 text-slate-950">1 PEMAIN</span>
+                            </div>
+                            <p class="text-xs text-slate-300">Selesaikan 5 studi kasus kontekstual untuk menguasai konsep eliminasi dari dasar hingga mahir.</p>
+                        </button>
+
+                        <button type="button" id="mode-duel-btn" onclick="setGameMode('duel')" class="p-4 rounded-2xl border border-slate-700 bg-slate-900/75 hover:border-sky-400/50 text-left transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-heading font-bold text-white text-base flex items-center gap-2">
+                                    <i data-lucide="users" class="w-5 h-5 text-cyan-400"></i> Duel Kelas / Kelompok
+                                </span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-cyan-300 border border-cyan-500/30">2 - 4 TIM</span>
+                            </div>
+                            <p class="text-xs text-slate-300">Bergiliran antar kelompok di kelas memecahkan masalah nyata dan kumpulkan skor tertinggi!</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Select Difficulty Level -->
+                <div class="mb-6">
+                    <label class="block text-xs font-semibold text-sky-300 uppercase tracking-wider mb-2.5">2. Tingkat Kesulitan Kontekstual:</label>
+                    <div class="grid sm:grid-cols-3 gap-2.5">
+                        <button type="button" id="level-btn-1" onclick="setDifficultyLevel(1)" class="p-3 rounded-xl border-2 border-emerald-400 bg-emerald-500/15 text-left transition-all">
+                            <div class="font-heading font-bold text-xs sm:text-sm text-emerald-300">Level 1: Langsung Sama</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">Kantin &amp; Alat Tulis (1 barang sudah sama)</div>
+                        </button>
+                        <button type="button" id="level-btn-2" onclick="setDifficultyLevel(2)" class="p-3 rounded-xl border border-slate-700 bg-slate-900/75 hover:border-sky-400/50 text-left transition-all">
+                            <div class="font-heading font-bold text-xs sm:text-sm text-sky-300">Level 2: Kalikan 1 Struk</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Tiket &amp; Pasar (gandakan ×2 atau ×3)</div>
+                        </button>
+                        <button type="button" id="level-btn-3" onclick="setDifficultyLevel(3)" class="p-3 rounded-xl border border-slate-700 bg-slate-900/75 hover:border-sky-400/50 text-left transition-all">
+                            <div class="font-heading font-bold text-xs sm:text-sm text-amber-300">Level 3: Kalikan 2 Struk / Selisih</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Parkir &amp; Paket Campuran (KPK / +)</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Teams Customization -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <label class="block text-xs font-semibold text-sky-300 uppercase tracking-wider">3. Identitas Pemain / Tim:</label>
+                        <div id="team-count-selector" class="hidden flex items-center gap-1.5">
+                            <span class="text-xs text-slate-400 mr-1">Jumlah Tim:</span>
+                            <button type="button" onclick="setTeamCount(2)" id="tcount-2" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-400 text-slate-950">2</button>
+                            <button type="button" onclick="setTeamCount(3)" id="tcount-3" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">3</button>
+                            <button type="button" onclick="setTeamCount(4)" id="tcount-4" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">4</button>
+                        </div>
+                    </div>
+
+                    <div id="players-input-list" class="grid sm:grid-cols-2 gap-3">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Start Game Button -->
+                <button type="button" onclick="startGame()" class="w-full py-4 rounded-xl font-heading font-extrabold text-base text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500 shadow-glow-cyan hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i> Mulai Simulasi Eliminasi SPLDV!
+                </button>
+            </div>
+
+            <!-- 2. MAIN INTERACTIVE GAMEPLAY ARENA -->
+            <div id="game-arena" class="hidden grid lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left/Center: 3-Stage Scaffolding Board (8 Cols) -->
+                <div class="lg:col-span-8 space-y-5">
+                    
+                    <!-- Top Progress Stepper & Active Team Header -->
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 border-sky-400/30 flex flex-wrap items-center justify-between gap-4 relative overflow-hidden">
+                        <div class="flex items-center gap-3">
+                            <div id="active-team-avatar" class="w-12 h-12 rounded-xl bg-sky-500/20 border border-sky-400 flex items-center justify-center text-2xl shadow-glow-sky">
+                                🕵️
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span id="round-badge" class="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[10px] font-bold uppercase">Misi 1 / 5</span>
+                                    <span id="level-badge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-semibold">Level 1</span>
+                                    <span id="combo-badge" class="hidden px-2 py-0.5 rounded bg-amber-500/25 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold animate-pulse">🔥 Kombo ×1.5</span>
+                                </div>
+                                <h3 id="active-team-name" class="font-heading font-extrabold text-base sm:text-lg text-white mt-0.5">Detektif Aljabar</h3>
+                            </div>
+                        </div>
+
+                        <!-- Lives (Hearts), 3-Stage Progress & Timer -->
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                            <!-- 3 Hearts Health Bar -->
+                            <div id="lives-container" class="flex items-center gap-1 bg-rose-950/50 px-3 py-2 rounded-xl border border-rose-500/30" title="Kesempatan Misi">
+                                <span class="text-sm">❤️</span>
+                                <span class="text-sm">❤️</span>
+                                <span class="text-sm">❤️</span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800">
+                                <span id="step-dot-1" class="w-6 h-6 rounded-full bg-sky-400 text-slate-950 font-heading font-extrabold text-xs flex items-center justify-center">1</span>
+                                <span class="w-3 h-0.5 bg-slate-700"></span>
+                                <span id="step-dot-2" class="w-6 h-6 rounded-full bg-slate-800 text-slate-400 font-heading font-extrabold text-xs flex items-center justify-center">2</span>
+                                <span class="w-3 h-0.5 bg-slate-700"></span>
+                                <span id="step-dot-3" class="w-6 h-6 rounded-full bg-slate-800 text-slate-400 font-heading font-extrabold text-xs flex items-center justify-center">3</span>
+                            </div>
+
+                            <div class="px-3.5 py-2 rounded-xl bg-slate-950/90 border border-cyan-500/30 flex items-center gap-1.5">
+                                <i data-lucide="clock" class="w-4 h-4 text-cyan-400"></i>
+                                <span id="timer-display" class="font-mono font-bold text-sm text-white">00:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DETECTIVE POWER-UPS BAR -->
+                    <div class="glass-card rounded-2xl p-3 sm:p-4 border-amber-400/25 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 font-heading font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1">
+                                <i data-lucide="zap" class="w-3.5 h-3.5"></i> Kartu Alat Detektif
+                            </span>
+                            <span class="text-[11px] text-slate-400 hidden sm:inline">Gunakan 1× per permainan!</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="powerup-xray" onclick="usePowerUp('xray')" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95">
+                                🔍 X-Ray Struk <span class="text-[10px] px-1.5 py-0.2 rounded bg-sky-400/20 text-sky-300">Tahap 1</span>
+                            </button>
+                            <button type="button" id="powerup-balance" onclick="usePowerUp('balance')" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95">
+                                ⚖️ Setara Instan <span class="text-[10px] px-1.5 py-0.2 rounded bg-cyan-400/20 text-cyan-300">Tahap 2A</span>
+                            </button>
+                            <button type="button" id="powerup-calc" onclick="usePowerUp('calc')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95">
+                                🧮 Kalkulator Kasir <span class="text-[10px] px-1.5 py-0.2 rounded bg-emerald-400/20 text-emerald-300">Tahap 2B</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CONTEXTUAL STORY & RECEIPTS CARD -->
+                    <div id="scenario-board" class="glass-card rounded-3xl p-5 sm:p-7 border-cyan-400/30 shadow-glow-lg space-y-6 relative overflow-hidden">
+                        <!-- Floating Score Toast Anchor -->
+                        <div id="floating-fx-layer" class="pointer-events-none absolute inset-0 z-30 overflow-hidden"></div>
+                        
+                        <!-- Story Header -->
+                        <div class="bg-slate-950/80 rounded-2xl p-4 sm:p-5 border border-slate-800">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span id="detective-badge" class="px-2.5 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/40 text-rose-300 font-mono font-bold text-[11px]">
+                                        📁 KASUS #01
+                                    </span>
+                                    <span id="scenario-category" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-400">
+                                        <i data-lucide="store" class="w-4 h-4"></i> Kantin Sehat Sekolah
+                                    </span>
+                                </div>
+                                <button type="button" onclick="toggleConceptHint()" class="text-xs font-semibold text-amber-300 hover:text-amber-200 flex items-center gap-1 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/30">
+                                    <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Bantuan Konsep
+                                </button>
+                            </div>
+
+                            <p id="scenario-story-text" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                                <!-- Contextual Story Text -->
+                            </p>
+
+                            <!-- Variable Legend Pills -->
+                            <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap gap-2 sm:gap-3 text-xs">
+                                <span class="px-3 py-1 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-200 font-medium">
+                                    Misal <strong class="font-mono text-sky-400">x</strong> = <span id="var-x-meaning">Harga 1 Roti</span>
+                                </span>
+                                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 font-medium">
+                                    Misal <strong class="font-mono text-cyan-400">y</strong> = <span id="var-y-meaning">Harga 1 Susu</span>
+                                </span>
+                            </div>
+
+                            <!-- Collapsible Concept Hint -->
+                            <div id="concept-hint-box" class="hidden mt-3 p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200 leading-relaxed">
+                                <!-- Dynamic stage hint -->
+                            </div>
+                        </div>
+
+                        <!-- ==================================================== -->
+                        <!-- STAGE 1: PEMODELAN STRUK KE PERSAMAAN ALJABAR        -->
+                        <!-- ==================================================== -->
+                        <div id="stage-1-panel" class="space-y-5 animate-pop-in">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-heading font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-sky-400 text-slate-950 font-extrabold text-xs flex items-center justify-center">1</span>
+                                    Tahap 1: Ubah Struk Belanja Menjadi Model Matematika
+                                </h4>
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                                    Konkret → Abstrak
+                                </span>
+                            </div>
+
+                            <!-- 2 Visual Receipts Grid -->
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <!-- Receipt 1 -->
+                                <div class="receipt-card rounded-2xl p-4 sm:p-5 space-y-3">
+                                    <div class="flex items-center justify-between border-b border-dashed border-sky-500/30 pb-2.5">
+                                        <span class="font-heading font-bold text-xs uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                                            <i data-lucide="receipt" class="w-4 h-4"></i> Struk / Paket (1)
+                                        </span>
+                                        <span id="s1-total-display" class="font-mono font-extrabold text-sm sm:text-base text-emerald-400">Rp11.000</span>
+                                    </div>
+
+                                    <div id="s1-visual-items" class="min-h-[68px] p-2.5 rounded-xl bg-slate-900/80 flex flex-wrap gap-1.5 items-center">
+                                        <!-- Dynamic icons -->
+                                    </div>
+
+                                    <p id="s1-caption" class="text-[11px] text-slate-400 font-medium">2 Roti + 1 Susu = Rp11.000</p>
+
+                                    <!-- Algebraic Equation Builder 1 -->
+                                    <div class="pt-2 border-t border-slate-800">
+                                        <label class="block text-[11px] font-bold text-sky-300 uppercase mb-1.5">Model Persamaan (1):</label>
+                                        <div class="flex flex-wrap items-center gap-1.5 font-mono text-sm sm:text-base font-bold bg-slate-950/90 p-2.5 rounded-xl border border-slate-700">
+                                            <select id="input-a1" aria-label="Koefisien x1" class="bg-slate-800 border border-sky-400/50 rounded-lg px-2 py-1 text-white focus:outline-none">
+                                                <option value="0">0</option>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5</option>
+                                            </select>
+                                            <span class="text-sky-400">x</span>
+                                            <span id="eq1-sign-display" class="text-slate-300">+</span>
+                                            <select id="input-b1" aria-label="Koefisien y1" class="bg-slate-800 border border-cyan-400/50 rounded-lg px-2 py-1 text-white focus:outline-none">
+                                                <option value="0">0</option>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5</option>
+                                            </select>
+                                            <span class="text-cyan-400">y</span>
+                                            <span class="text-slate-400">=</span>
+                                            <span id="eq1-rhs-label" class="text-emerald-300">11.000</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Receipt 2 -->
+                                <div class="receipt-card rounded-2xl p-4 sm:p-5 space-y-3">
+                                    <div class="flex items-center justify-between border-b border-dashed border-cyan-500/30 pb-2.5">
+                                        <span class="font-heading font-bold text-xs uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                                            <i data-lucide="receipt" class="w-4 h-4"></i> Struk / Paket (2)
+                                        </span>
+                                        <span id="s2-total-display" class="font-mono font-extrabold text-sm sm:text-base text-emerald-400">Rp7.000</span>
+                                    </div>
+
+                                    <div id="s2-visual-items" class="min-h-[68px] p-2.5 rounded-xl bg-slate-900/80 flex flex-wrap gap-1.5 items-center">
+                                        <!-- Dynamic icons -->
+                                    </div>
+
+                                    <p id="s2-caption" class="text-[11px] text-slate-400 font-medium">1 Roti + 1 Susu = Rp7.000</p>
+
+                                    <!-- Algebraic Equation Builder 2 -->
+                                    <div class="pt-2 border-t border-slate-800">
+                                        <label class="block text-[11px] font-bold text-cyan-300 uppercase mb-1.5">Model Persamaan (2):</label>
+                                        <div class="flex flex-wrap items-center gap-1.5 font-mono text-sm sm:text-base font-bold bg-slate-950/90 p-2.5 rounded-xl border border-slate-700">
+                                            <select id="input-a2" aria-label="Koefisien x2" class="bg-slate-800 border border-sky-400/50 rounded-lg px-2 py-1 text-white focus:outline-none">
+                                                <option value="0">0</option>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5</option>
+                                            </select>
+                                            <span class="text-sky-400">x</span>
+                                            <span id="eq2-sign-display" class="text-slate-300">+</span>
+                                            <select id="input-b2" aria-label="Koefisien y2" class="bg-slate-800 border border-cyan-400/50 rounded-lg px-2 py-1 text-white focus:outline-none">
+                                                <option value="0">0</option>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5</option>
+                                            </select>
+                                            <span class="text-cyan-400">y</span>
+                                            <span class="text-slate-400">=</span>
+                                            <span id="eq2-rhs-label" class="text-emerald-300">7.000</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="checkStage1Modeling()" class="w-full py-3.5 rounded-xl font-heading font-extrabold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500 shadow-glow-cyan hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i> Kunci Model Matematika &amp; Lanjut ke Eliminasi
+                            </button>
+                        </div>
+
+                        <!-- ==================================================== -->
+                        <!-- STAGE 2: ELIMINASI MANUAL (SETARAKAN & SUSUN BAWAH)  -->
+                        <!-- ==================================================== -->
+                        <div id="stage-2-panel" class="hidden space-y-5 animate-pop-in">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-heading font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-cyan-400 text-slate-950 font-extrabold text-xs flex items-center justify-center">2</span>
+                                    Tahap 2: Proses Eliminasi Manual (Langkah demi Langkah)
+                                </h4>
+                                <span id="s2-match-status" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                                    Langkah 2A: Samakan Koefisien
+                                </span>
+                            </div>
+
+                            <!-- LANGKAH 2A: PENYETARAAN KOEFISIEN -->
+                            <div id="stage-2a-box" class="space-y-4">
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <!-- Step A: Choose Item to Eliminate -->
+                                    <div class="bg-slate-900/85 p-3.5 rounded-2xl border border-slate-800">
+                                        <label class="block text-[11px] font-bold text-sky-300 uppercase mb-2">Langkah 2A.1 — Pilih Variabel yang Akan Dihilangkan:</label>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <button type="button" id="elim-target-x" onclick="selectElimTarget('x')" class="py-2.5 px-2 rounded-xl font-heading font-bold text-xs bg-sky-400 text-slate-950 shadow-glow-sky transition-all truncate">
+                                                x (Roti)
+                                            </button>
+                                            <button type="button" id="elim-target-y" onclick="selectElimTarget('y')" class="py-2.5 px-2 rounded-xl font-heading font-bold text-xs bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all truncate">
+                                                y (Susu)
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Step B: Multiply Packages -->
+                                    <div class="bg-slate-900/85 p-3.5 rounded-2xl border border-slate-800">
+                                        <label class="block text-[11px] font-bold text-cyan-300 uppercase mb-2">Langkah 2A.2 — Kalikan Persamaan agar Koefisien Sama:</label>
+                                        <div class="space-y-2">
+                                            <div class="flex items-center justify-between text-xs">
+                                                <span class="text-slate-300 font-medium">Persamaan (1) / Struk A:</span>
+                                                <div class="flex gap-1">
+                                                    <button type="button" onclick="setMultiplier(1, 1)" id="m1-btn-1" class="px-2.5 py-1 rounded-lg bg-sky-400 text-slate-950 font-mono font-bold">×1</button>
+                                                    <button type="button" onclick="setMultiplier(1, 2)" id="m1-btn-2" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono font-bold">×2</button>
+                                                    <button type="button" onclick="setMultiplier(1, 3)" id="m1-btn-3" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono font-bold">×3</button>
+                                                    <button type="button" onclick="setMultiplier(1, 4)" id="m1-btn-4" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono font-bold">×4</button>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center justify-between text-xs">
+                                                <span class="text-slate-300 font-medium">Persamaan (2) / Struk B:</span>
+                                                <div class="flex gap-1">
+                                                    <button type="button" onclick="setMultiplier(2, 1)" id="m2-btn-1" class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 font-mono font-bold">×1</button>
+                                                    <button type="button" onclick="setMultiplier(2, 2)" id="m2-btn-2" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono font-bold">×2</button>
+                                                    <button type="button" onclick="setMultiplier(2, 3)" id="m2-btn-3" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono font-bold">×3</button>
+                                                    <button type="button" onclick="setMultiplier(2, 4)" id="m2-btn-4" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono font-bold">×4</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Live Visual & Algebraic Comparison Workspace -->
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <!-- Scaled Struk 1 -->
+                                    <div class="p-4 rounded-2xl bg-slate-950/85 border border-sky-500/30 space-y-2.5">
+                                        <div class="flex items-center justify-between text-xs">
+                                            <span class="font-bold text-sky-400">Pers. (1) × <span id="lbl-mult-1">1</span></span>
+                                            <span id="scaled-eq1-text" class="font-mono font-bold text-white">2x + y = 11.000</span>
+                                        </div>
+                                        <div id="scaled-visual-1" class="min-h-[58px] p-2.5 rounded-xl bg-slate-900/80 flex flex-wrap gap-1.5 items-center">
+                                            <!-- Dynamic scaled icons -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Scaled Struk 2 -->
+                                    <div class="p-4 rounded-2xl bg-slate-950/85 border border-cyan-500/30 space-y-2.5">
+                                        <div class="flex items-center justify-between text-xs">
+                                            <span class="font-bold text-cyan-400">Pers. (2) × <span id="lbl-mult-2">1</span></span>
+                                            <span id="scaled-eq2-text" class="font-mono font-bold text-white">x + y = 7.000</span>
+                                        </div>
+                                        <div id="scaled-visual-2" class="min-h-[58px] p-2.5 rounded-xl bg-slate-900/80 flex flex-wrap gap-1.5 items-center">
+                                            <!-- Dynamic scaled icons -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button" onclick="lockAlignedEquations()" class="w-full py-3.5 rounded-xl font-heading font-extrabold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500 shadow-glow-cyan hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="lock" class="w-5 h-5"></i> Kunci Persamaan Setara &amp; Lanjut Susun ke Bawah
+                                </button>
+                            </div>
+
+                            <!-- LANGKAH 2B: PAPAN ELIMINASI BERSUSUN MANUAL (SISWA MENCORET & MENGHITUNG) -->
+                            <div id="stage-2b-box" class="hidden space-y-4 animate-pop-in">
+                                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 px-4 py-2.5 rounded-xl border border-slate-800">
+                                    <span class="text-xs font-bold text-amber-300">Langkah 2B: Eksekusi Eliminasi Bersusun Secara Manual</span>
+                                    <button type="button" onclick="backToStage2A()" class="text-xs text-sky-400 hover:underline flex items-center gap-1">
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Ubah Pengali
+                                    </button>
+                                </div>
+
+                                <!-- Guided Micro-Instructions -->
+                                <div class="grid sm:grid-cols-3 gap-2 text-xs">
+                                    <div id="guide-pill-op" class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200">
+                                        <strong class="block text-amber-300">1. Pilih Operasi (− / +)</strong>
+                                        Sesuaikan dengan tanda variabel yang sama.
+                                    </div>
+                                    <div id="guide-pill-slash" class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400">
+                                        <strong class="block text-slate-300">2. Klik &amp; Coret Kolom Sama</strong>
+                                        Klik suku yang akan habis menjadi 0.
+                                    </div>
+                                    <div id="guide-pill-calc" class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400">
+                                        <strong class="block text-slate-300">3. Hitung Sisa Secara Manual</strong>
+                                        Isi koefisien sisa dan selisih/jumlah harga.
+                                    </div>
+                                </div>
+
+                                <!-- Whiteboard Vertical Stacked Elimination Worksheet -->
+                                <div class="p-5 sm:p-6 rounded-2xl bg-slate-950/95 border-2 border-cyan-500/40 shadow-glow-lg space-y-4">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                                        <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Lembar Eliminasi Bersusun</span>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs text-slate-300 font-semibold">Pilih Operasi:</span>
+                                            <button type="button" id="elim-op-sub" onclick="selectElimOperation('-')" class="px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-sm bg-slate-800 text-slate-300 border border-slate-700 hover:border-amber-400 transition-all">
+                                                − (Kurang)
+                                            </button>
+                                            <button type="button" id="elim-op-add" onclick="selectElimOperation('+')" class="px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-sm bg-slate-800 text-slate-300 border border-slate-700 hover:border-emerald-400 transition-all">
+                                                + (Tambah)
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Stacked Equations Grid -->
+                                    <div class="max-w-xl mx-auto font-mono">
+                                        <!-- Row 1: Equation 1 -->
+                                        <div class="grid grid-cols-12 items-center text-center py-2 text-base sm:text-xl font-bold">
+                                            <div class="col-span-1 text-xs text-sky-400 font-sans">(1)</div>
+                                            <div id="ws-col-x1" onclick="tryStrikeColumn('x')" class="col-span-3 py-1.5 px-2 rounded-lg cursor-pointer hover:bg-slate-800/80 text-sky-300 transition-all" title="Klik untuk mencoret kolom x">
+                                                2x
+                                            </div>
+                                            <div id="ws-col-y1" onclick="tryStrikeColumn('y')" class="col-span-4 py-1.5 px-2 rounded-lg cursor-pointer hover:bg-slate-800/80 text-cyan-300 transition-all" title="Klik untuk mencoret kolom y">
+                                                + 1y
+                                            </div>
+                                            <div class="col-span-1 text-slate-400">=</div>
+                                            <div id="ws-col-c1" class="col-span-3 text-emerald-300 text-right pr-2">
+                                                11.000
+                                            </div>
+                                        </div>
+
+                                        <!-- Row 2: Equation 2 -->
+                                        <div class="grid grid-cols-12 items-center text-center py-2 text-base sm:text-xl font-bold">
+                                            <div class="col-span-1 text-xs text-cyan-400 font-sans">(2)</div>
+                                            <div id="ws-col-x2" onclick="tryStrikeColumn('x')" class="col-span-3 py-1.5 px-2 rounded-lg cursor-pointer hover:bg-slate-800/80 text-sky-300 transition-all" title="Klik untuk mencoret kolom x">
+                                                1x
+                                            </div>
+                                            <div id="ws-col-y2" onclick="tryStrikeColumn('y')" class="col-span-4 py-1.5 px-2 rounded-lg cursor-pointer hover:bg-slate-800/80 text-cyan-300 transition-all" title="Klik untuk mencoret kolom y">
+                                                + 1y
+                                            </div>
+                                            <div class="col-span-1 text-slate-400">=</div>
+                                            <div id="ws-col-c2" class="col-span-3 text-emerald-300 text-right pr-2">
+                                                7.000
+                                            </div>
+                                        </div>
+
+                                        <!-- Horizontal Elimination Line + Operation Badge -->
+                                        <div class="relative my-2 flex items-center">
+                                            <div class="w-full h-0.5 bg-slate-500"></div>
+                                            <span id="ws-active-op-badge" class="ml-2 w-8 h-8 rounded-full bg-slate-800 border-2 border-amber-400 text-amber-300 font-extrabold text-lg flex items-center justify-center shrink-0">
+                                                ?
+                                            </span>
+                                        </div>
+
+                                        <!-- Row 3: Student Manual Result Inputs -->
+                                        <div class="grid grid-cols-12 items-center text-center pt-2 gap-1">
+                                            <div class="col-span-1 text-[10px] text-slate-400 font-sans">Hasil</div>
+
+                                            <!-- Column X Result Slot -->
+                                            <div id="ws-res-slot-x" class="col-span-3 flex items-center justify-center gap-1">
+                                                <input type="number" id="manual-res-x" placeholder="?" class="w-16 sm:w-20 bg-slate-900 border-2 border-sky-400/60 rounded-lg py-1.5 px-2 text-center text-white font-bold text-sm sm:text-base focus:outline-none focus:border-sky-300" />
+                                                <span class="text-sky-400 font-bold">x</span>
+                                            </div>
+
+                                            <!-- Column Y Result Slot -->
+                                            <div id="ws-res-slot-y" class="col-span-4 flex items-center justify-center gap-1">
+                                                <input type="number" id="manual-res-y" placeholder="?" class="w-16 sm:w-20 bg-slate-900 border-2 border-cyan-400/60 rounded-lg py-1.5 px-2 text-center text-white font-bold text-sm sm:text-base focus:outline-none focus:border-cyan-300" />
+                                                <span class="text-cyan-400 font-bold">y</span>
+                                            </div>
+
+                                            <div class="col-span-1 text-slate-400 font-bold">=</div>
+
+                                            <!-- Constant C Result Slot -->
+                                            <div class="col-span-3 flex justify-end">
+                                                <input type="number" id="manual-res-c" step="500" placeholder="Hasil..." class="w-full bg-slate-900 border-2 border-emerald-400/60 rounded-lg py-1.5 px-2 text-right text-emerald-300 font-bold text-sm sm:text-base focus:outline-none focus:border-emerald-300" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button" onclick="verifyManualEliminationCalculation()" class="w-full py-3.5 rounded-xl font-heading font-extrabold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 shadow-glow-amber hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="calculator" class="w-5 h-5"></i> Periksa Hasil Pengurangan / Penjumlahan Saya!
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ==================================================== -->
+                        <!-- STAGE 3: HITUNG NILAI VARIABEL 1 & SUBSTITUSI BALIK  -->
+                        <!-- ==================================================== -->
+                        <div id="stage-3-panel" class="hidden space-y-5 animate-pop-in">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-heading font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center justify-center">3</span>
+                                    Tahap 3: Hitung Harga Satuan &amp; Substitusi Balik
+                                </h4>
+                            </div>
+
+                            <!-- Remainder Visual & Algebraic Result -->
+                            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-500/10 border border-emerald-400/40 space-y-3">
+                                <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i> Persamaan Satu Variabel Hasil Eliminasimu:
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+                                    <div id="remainder-visual-icons" class="flex flex-wrap items-center gap-2">
+                                        <!-- Remaining item icons -->
+                                    </div>
+                                    <div id="remainder-equation-text" class="font-mono font-black text-lg sm:text-2xl text-white">
+                                        1x = 4.000
+                                    </div>
+                                </div>
+                                <p id="stage3-bridge-prompt" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                    Hitung harga satuan dari persamaan di atas, lalu substitusikan ke salah satu struk untuk menemukan harga barang kedua!
+                                </p>
+                            </div>
+
+                            <!-- Manual Input for Both Unit Prices -->
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-slate-900/90 border border-sky-500/35 space-y-2">
+                                    <label class="block text-xs font-bold text-sky-300">
+                                        Nilai <span class="font-mono text-sky-400">x</span> (<span id="s3-label-x">Roti</span>):
+                                    </label>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono font-bold text-slate-400">Rp</span>
+                                        <input type="number" id="final-input-x" step="500" placeholder="Contoh: 4000" class="w-full bg-slate-950 border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2.5 font-mono font-bold text-white text-base focus:outline-none" />
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/35 space-y-2">
+                                    <label class="block text-xs font-bold text-cyan-300">
+                                        Nilai <span class="font-mono text-cyan-400">y</span> (<span id="s3-label-y">Susu</span>):
+                                    </label>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono font-bold text-slate-400">Rp</span>
+                                        <input type="number" id="final-input-y" step="500" placeholder="Contoh: 3000" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 font-mono font-bold text-white text-base focus:outline-none" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" id="submit-final-values-btn" onclick="verifyFinalUnitPrices()" class="w-full py-3.5 rounded-xl font-heading font-extrabold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 shadow-glow-emerald hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i> Verifikasi Jawaban Akhir!
+                            </button>
+                        </div>
+
+                        <!-- Feedback Alert Box -->
+                        <div id="stage-feedback" class="hidden p-4 rounded-xl text-xs sm:text-sm font-semibold leading-relaxed"></div>
+                    </div>
+
+                </div>
+
+                <!-- Right Sidebar: Live Scoreboard & Concept Summary (4 Cols) -->
+                <div class="lg:col-span-4 space-y-5">
+                    
+                    <!-- Live Leaderboard -->
+                    <div class="glass-card rounded-2xl p-5 border-sky-400/25">
+                        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+                            <h4 class="font-heading font-bold text-sm text-white flex items-center gap-2">
+                                <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i> Klasemen Skor
+                            </h4>
+                            <button type="button" onclick="resetToSetup()" class="text-[11px] text-rose-400 hover:underline font-medium">
+                                Ganti Pengaturan
+                            </button>
+                        </div>
+
+                        <div id="leaderboard-list" class="space-y-2.5">
+                            <!-- Dynamic team rows -->
+                        </div>
+                    </div>
+
+                    <!-- Bridge Concept Card (Konkret <-> Abstrak) -->
+                    <div class="glass-card rounded-2xl p-5 border-cyan-500/20 space-y-3">
+                        <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                            <i data-lucide="book-open" class="w-4 h-4"></i> Jembatan Konsep Eliminasi
+                        </h4>
+                        <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+                            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                                <strong class="text-sky-300 block mb-0.5">1. Variabel = Nilai Satuan Benda</strong>
+                                Huruf <span class="font-mono text-sky-400">x</span> dan <span class="font-mono text-cyan-400">y</span> bukan sekadar simbol, melainkan harga/nilai 1 unit benda nyata.
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                                <strong class="text-amber-300 block mb-0.5">2. Menyamakan Koefisien = Menyamakan Jumlah</strong>
+                                Mengalikan persamaan dengan bilangan bulat sama seperti membeli paket lipat ganda agar jumlah satu jenis barang sama.
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                                <strong class="text-emerald-300 block mb-0.5">3. Eliminasi = Menghitung Selisih Paket</strong>
+                                Saat jumlah barang A sudah sama di kedua paket, selisih harga kedua paket pasti berasal dari sisa barang B!
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION KEUNGGULAN -->
+    <section id="keunggulan" class="py-20 relative z-10 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-sky-400 font-semibold text-sm uppercase tracking-wider">Pendekatan Pedagogis</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white">
+                    Mengapa Belajar Eliminasi SPLDV <span class="gradient-text">Lebih Mudah di Sini?</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Dirancang berdasarkan pendekatan <em>Realistic Mathematics Education (RME)</em> agar siswa memahami makna di balik setiap langkah aljabar.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card glass-card-hover rounded-3xl p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-3">
+                            1. Jembatan Konkret ke Abstrak
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Siswa memulai dari situasi familiar seperti struk kantin, alat tulis, dan karcis parkir sebelum menyusun model persamaan <span class="font-mono text-sky-300">ax + by = c</span> secara mandiri.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card glass-card-hover rounded-3xl p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="copy-plus" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-3">
+                            2. Visualisasi Penggandaan Struk
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Ketika persamaan dikalikan ×2 atau ×3, ikon barang dan total harganya ikut berlipat ganda secara visual sehingga alasan menyamakan koefisien terasa masuk akal.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card glass-card-hover rounded-3xl p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="users" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-3">
+                            3. Mode Duel Kelas 2–4 Tim
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Cocok untuk diskusi kelompok di kelas! Setiap tim bergiliran memodelkan masalah, mengeksekusi eliminasi visual, dan bersaing meraih skor tertinggi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION CARA BERMAIN -->
+    <section id="cara-bermain" class="py-20 relative z-10 bg-slate-950/60 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-sky-400 font-semibold text-sm uppercase tracking-wider">Panduan 4 Langkah</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white">
+                    Alur Bermain <span class="gradient-text">Warung Eliminasi SPLDV</span>
+                </h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-6 border-sky-500/20">
+                    <span class="font-heading font-black text-3xl text-sky-400/40">01</span>
+                    <h3 class="font-heading font-bold text-lg text-white my-2">01 Baca Struk &amp; Cerita</h3>
+                    <p class="text-slate-300 text-xs sm:text-sm">Pahami dua paket transaksi nyata dan identifikasi barang apa yang diwakili oleh variabel <strong>x</strong> dan <strong>y</strong>.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 border-sky-500/20">
+                    <span class="font-heading font-black text-3xl text-sky-400/40">02</span>
+                    <h3 class="font-heading font-bold text-lg text-white my-2">02 Ubah ke Model Aljabar</h3>
+                    <p class="text-slate-300 text-xs sm:text-sm">Masukkan jumlah masing-masing barang ke dalam kerangka Persamaan (1) dan Persamaan (2).</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 border-sky-500/20">
+                    <span class="font-heading font-black text-3xl text-sky-400/40">03</span>
+                    <h3 class="font-heading font-bold text-lg text-white my-2">03 Samakan &amp; Eliminasi Barang</h3>
+                    <p class="text-slate-300 text-xs sm:text-sm">Gandakan paket (×1, ×2, ×3) agar jumlah salah satu barang sama, lalu kurangkan (−) atau gabungkan (+) untuk menghilangkannya.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 border-sky-500/20">
+                    <span class="font-heading font-black text-3xl text-sky-400/40">04</span>
+                    <h3 class="font-heading font-bold text-lg text-white my-2">04 Temukan Nilai Aslinya</h3>
+                    <p class="text-slate-300 text-xs sm:text-sm">Hitung harga satuan barang yang tersisa dan temukan pasangan nilai keduanya untuk meraih poin penuh!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION UNTUK SIAPA -->
+    <section id="untuk-siapa" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white">
+                    Cocok Digunakan Untuk <span class="gradient-text">Siapa Saja?</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card glass-card-hover rounded-3xl p-8 text-center">
+                    <div class="w-20 h-20 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-4xl mx-auto mb-6 shadow-glow-sky">👩‍🏫</div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-3">Guru Matematika SMP/MTs</h3>
+                    <p class="text-slate-300 text-sm">Media apersepsi dan eksplorasi konsep SPLDV kelas VIII sebelum masuk ke latihan soal abstrak buku teks.</p>
+                </div>
+                <div class="glass-card glass-card-hover rounded-3xl p-8 text-center">
+                    <div class="w-20 h-20 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-4xl mx-auto mb-6 shadow-glow-cyan">🎒</div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-3">Siswa Kelas VIII</h3>
+                    <p class="text-slate-300 text-sm">Belajar mandiri dengan umpan balik bertahap yang menjelaskan mengapa suatu langkah berhasil atau perlu diperbaiki.</p>
+                </div>
+                <div class="glass-card glass-card-hover rounded-3xl p-8 text-center">
+                    <div class="w-20 h-20 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-4xl mx-auto mb-6 shadow-glow-sky">🤝</div>
+                    <h3 class="font-heading font-bold text-xl text-white mb-3">Kelompok Belajar</h3>
+                    <p class="text-slate-300 text-sm">Bermain kuis cerdas cermat antar 2–4 kelompok dengan papan skor otomatis dan variasi 12+ skenario kehidupan nyata.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="relative pt-16 pb-12 overflow-hidden border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="glass-card rounded-3xl p-8 sm:p-14 text-center max-w-4xl mx-auto border-sky-500/30 shadow-2xl relative overflow-hidden mb-14">
+                <h2 class="font-heading font-black text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+                    Matematika Jadi Masuk Akal Saat Terhubung dengan Dunia Nyata!
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed my-6">
+                    Coba simulasinya sekarang dan rasakan betapa mudahnya memahami metode eliminasi SPLDV langkah demi langkah.
+                </p>
+                <a href="#game-section" class="px-8 py-4 rounded-2xl font-heading font-extrabold text-base text-slate-950 bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400 shadow-glow-cyan hover:scale-105 transition-all inline-flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i> Mulai Simulasi Sekarang — Gratis!
+                </a>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 border-t border-slate-800/80 text-xs sm:text-sm text-slate-400">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-sky-500/20 flex items-center justify-center text-sky-400">
+                        <i data-lucide="receipt" class="w-4 h-4"></i>
+                    </div>
+                    <span class="font-heading font-bold text-white text-base">SPLDV Kontekstual: Dari Struk ke Solusi</span>
+                </div>
+                <div class="text-slate-500">
+                    &copy; 2026 Media Pembelajaran Matematika Interaktif.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FINAL VICTORY & PODIUM MODAL -->
+    <div id="victory-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-lg hidden opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div class="glass-card max-w-2xl w-full rounded-3xl p-6 sm:p-8 border-amber-400/50 shadow-glow-lg text-center relative space-y-6 my-8">
+            <div class="w-16 h-16 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto shadow-glow-amber">
+                <i data-lucide="trophy" class="w-8 h-8"></i>
+            </div>
+
+            <div>
+                <h3 id="victory-title" class="font-heading font-black text-2xl sm:text-4xl text-white tracking-tight">SIMULASI SELESAI!</h3>
+                <p id="victory-subtitle" class="text-xs sm:text-sm text-slate-300 mt-1">Klasemen akhir berdasarkan ketepatan pemodelan dan eliminasi kontekstual.</p>
+            </div>
+
+            <!-- Podium Display (For Duel or Top Rank) -->
+            <div id="podium-wrapper" class="grid grid-cols-3 gap-2 sm:gap-4 items-end pt-4 pb-2">
+                <div id="podium-2" class="flex flex-col items-center"></div>
+                <div id="podium-1" class="flex flex-col items-center"></div>
+                <div id="podium-3" class="flex flex-col items-center"></div>
+            </div>
+
+            <!-- Detailed Ranks -->
+            <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 text-left">
+                <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-sky-400 mb-3 flex items-center gap-1.5">
+                    <i data-lucide="list-ordered" class="w-4 h-4"></i> Rincian Perolehan Poin:
+                </h4>
+                <div id="final-ranks-list" class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar pr-1"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+                <button type="button" onclick="replaySameMode()" class="py-3.5 px-4 rounded-xl font-heading font-extrabold text-sm text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 shadow-glow-amber hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Main Lagi (Kasus Baru)
+                </button>
+                <button type="button" onclick="closeVictoryModal()" class="py-3.5 px-4 rounded-xl font-heading font-bold text-sm text-white bg-slate-800 border border-slate-700 hover:border-sky-400 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="sliders" class="w-4 h-4"></i> Kembali ke Pengaturan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT GAME ENGINE -->
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ==========================================
+        // 1. WEB AUDIO SOUND EFFECTS
+        // ==========================================
+        let soundOn = true;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioContext = null;
+
+        function toggleAudio() {
+            soundOn = !soundOn;
+            document.getElementById('audio-label').textContent = soundOn ? 'Suara Aktif' : 'Suara Mati';
+            document.getElementById('audio-icon').setAttribute('data-lucide', soundOn ? 'volume-2' : 'volume-x');
+            lucide.createIcons();
+        }
+
+        function playTone(type) {
+            if (!soundOn) return;
+            try {
+                if (!audioContext) audioContext = new AudioCtx();
+                if (audioContext.state === 'suspended') audioContext.resume();
+                const now = audioContext.currentTime;
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(760, now + 0.06);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.09);
+                    osc.frequency.setValueAtTime(659.25, now + 0.18);
+                    gain.gain.setValueAtTime(0.24, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'eliminate') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(780, now);
+                    osc.frequency.exponentialRampToValueAtTime(240, now + 0.28);
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(195, now);
+                    osc.frequency.linearRampToValueAtTime(135, now + 0.24);
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                } else if (type === 'win') {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                        const o = audioContext.createOscillator();
+                        const g = audioContext.createGain();
+                        o.type = 'triangle';
+                        o.connect(g);
+                        g.connect(audioContext.destination);
+                        o.frequency.setValueAtTime(freq, now + i * 0.1);
+                        g.gain.setValueAtTime(0.2, now + i * 0.1);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
+                        o.start(now + i * 0.1);
+                        o.stop(now + i * 0.1 + 0.35);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 2. BANK 12 SKENARIO KONTEKSTUAL SPLDV
+        // ==========================================
+        // Format:
+        // level: 1 (langsung sama), 2 (kalikan 1 struk), 3 (kalikan 2 struk / selisih tanda lawan)
+        // sign1, sign2: 1 for '+' or -1 for '-' on variable y
+        const CONTEXTUAL_SCENARIOS = [
+            // LEVEL 1: LANGSUNG SAMA (Koefisien salah satu variabel sudah sama)
+            {
+                level: 1,
+                category: "Kantin Sehat Sekolah",
+                story: "Di kantin sekolah, Rina membeli 2 Roti Cokelat dan 1 Susu Kotak seharga Rp11.000. Di meja sebelah, Budi membeli 1 Roti Cokelat dan 1 Susu Kotak yang sama seharga Rp7.000.",
+                itemX: { name: "Roti Cokelat", short: "Roti", icon: "🥐" },
+                itemY: { name: "Susu Kotak", short: "Susu", icon: "🧃" },
+                a1: 2, sign1: 1, b1: 1, c1: 11000,
+                a2: 1, sign2: 1, b2: 1, c2: 7000,
+                ansX: 4000, ansY: 3000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Selisih belanja Rina dan Budi adalah 1 Roti Cokelat = Rp11.000 − Rp7.000 = Rp4.000. Karena 1 Roti + 1 Susu = Rp7.000, maka harga 1 Susu = Rp3.000."
+            },
+            {
+                level: 1,
+                category: "Toko Alat Tulis Ceria",
+                story: "Siti membeli 3 Buku Tulis dan 2 Pulpen seharga Rp19.000. Sementara itu, Edo membeli 1 Buku Tulis dan 2 Pulpen seharga Rp9.000.",
+                itemX: { name: "Buku Tulis", short: "Buku", icon: "📓" },
+                itemY: { name: "Pulpen Gel", short: "Pulpen", icon: "🖊️" },
+                a1: 3, sign1: 1, b1: 2, c1: 19000,
+                a2: 1, sign2: 1, b2: 2, c2: 9000,
+                ansX: 5000, ansY: 2000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Jumlah pulpen sudah sama (2 pulpen). Mengurangkan Struk A dan Struk B menyisakan 2 Buku Tulis = Rp10.000, sehingga 1 Buku = Rp5.000 dan 1 Pulpen = Rp2.000."
+            },
+            {
+                level: 1,
+                category: "Kios Buah Segar",
+                story: "Ibu membeli 2 kg Apel dan 3 kg Jeruk seharga Rp64.000. Bibi membeli 2 kg Apel dan 1 kg Jeruk seharga Rp40.000.",
+                itemX: { name: "1 kg Apel", short: "Apel", icon: "🍎" },
+                itemY: { name: "1 kg Jeruk", short: "Jeruk", icon: "🍊" },
+                a1: 2, sign1: 1, b1: 3, c1: 64000,
+                a2: 2, sign2: 1, b2: 1, c2: 40000,
+                ansX: 14000, ansY: 12000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Berat Apel sudah sama (2 kg). Selisih kedua belanjaan menghasilkan 2 kg Jeruk = Rp24.000, jadi 1 kg Jeruk = Rp12.000 dan 1 kg Apel = Rp14.000."
+            },
+            {
+                level: 1,
+                category: "Kedai Kopi & Teh Nusantara",
+                story: "Paket Pagi A berisi 1 Gelas Kopi dan 3 Gelas Teh seharga Rp23.000. Paket Pagi B berisi 1 Gelas Kopi dan 1 Gelas Teh seharga Rp13.000.",
+                itemX: { name: "Gelas Kopi", short: "Kopi", icon: "☕" },
+                itemY: { name: "Gelas Teh", short: "Teh", icon: "🧋" },
+                a1: 1, sign1: 1, b1: 3, c1: 23000,
+                a2: 1, sign2: 1, b2: 1, c2: 13000,
+                ansX: 8000, ansY: 5000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Jumlah Kopi sama (1 gelas). Selisih kedua paket adalah 2 Gelas Teh = Rp10.000, maka 1 Teh = Rp5.000 dan 1 Kopi = Rp8.000."
+            },
+
+            // LEVEL 2: KALIKAN 1 STRUK (Salah satu persamaan dikalikan 2 atau 3)
+            {
+                level: 2,
+                category: "Tiket Wahana Taman Bermain",
+                story: "Keluarga Pak Andi membeli 2 Tiket Dewasa dan 3 Tiket Anak seharga Rp110.000. Keluarga Bu Rina membeli 1 Tiket Dewasa dan 2 Tiket Anak seharga Rp65.000.",
+                itemX: { name: "Tiket Dewasa", short: "Dewasa", icon: "🧑" },
+                itemY: { name: "Tiket Anak", short: "Anak", icon: "🧒" },
+                a1: 2, sign1: 1, b1: 3, c1: 110000,
+                a2: 1, sign2: 1, b2: 2, c2: 65000,
+                ansX: 25000, ansY: 20000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Gandakan Struk B (×2) menjadi 2 Tiket Dewasa + 4 Tiket Anak = Rp130.000. Kurangkan dengan Struk A, didapat 1 Tiket Anak = Rp20.000 dan 1 Tiket Dewasa = Rp25.000."
+            },
+            {
+                level: 2,
+                category: "Toko Roti & Kue Hangat",
+                story: "Dina membeli 3 Donat Cokelat dan 2 Kue Sus seharga Rp26.000. Fajar membeli 1 Donat Cokelat dan 1 Kue Sus seharga Rp10.000.",
+                itemX: { name: "Donat Cokelat", short: "Donat", icon: "🍩" },
+                itemY: { name: "Kue Sus", short: "Kue Sus", icon: "🧁" },
+                a1: 3, sign1: 1, b1: 2, c1: 26000,
+                a2: 1, sign2: 1, b2: 1, c2: 10000,
+                ansX: 6000, ansY: 4000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Gandakan Struk B (×2) menjadi 2 Donat + 2 Kue Sus = Rp20.000. Selisihnya dengan Struk A adalah 1 Donat = Rp6.000, sehingga 1 Kue Sus = Rp4.000."
+            },
+            {
+                level: 2,
+                category: "Perlengkapan Pramuka",
+                story: "Regu Elang membeli 2 Kacu Pramuka dan 4 Peluit seharga Rp44.000. Regu Rajawali membeli 1 Kacu Pramuka dan 1 Peluit seharga Rp16.000.",
+                itemX: { name: "Kacu Pramuka", short: "Kacu", icon: "🧣" },
+                itemY: { name: "Peluit", short: "Peluit", icon: "📣" },
+                a1: 2, sign1: 1, b1: 4, c1: 44000,
+                a2: 1, sign2: 1, b2: 1, c2: 16000,
+                ansX: 10000, ansY: 6000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Gandakan Struk B (×2) menjadi 2 Kacu + 2 Peluit = Rp32.000. Kurangkan dengan Struk A, tersisa 2 Peluit = Rp12.000 (1 Peluit = Rp6.000; 1 Kacu = Rp10.000)."
+            },
+            {
+                level: 2,
+                category: "Penjualan Jus Sehat",
+                story: "Stan Sehat menjual 4 Jus Alpukat dan 1 Jus Mangga seharga Rp53.000. Kemudian terjual lagi 2 Jus Alpukat dan 3 Jus Mangga seharga Rp49.000.",
+                itemX: { name: "Jus Alpukat", short: "Alpukat", icon: "🥑" },
+                itemY: { name: "Jus Mangga", short: "Mangga", icon: "🥭" },
+                a1: 4, sign1: 1, b1: 1, c1: 53000,
+                a2: 2, sign2: 1, b2: 3, c2: 49000,
+                ansX: 11000, ansY: 9000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Gandakan Struk B (×2) menjadi 4 Jus Alpukat + 6 Jus Mangga = Rp98.000. Selisihnya dengan Struk A adalah 5 Jus Mangga = Rp45.000, jadi 1 Jus Mangga = Rp9.000 dan 1 Jus Alpukat = Rp11.000."
+            },
+
+            // LEVEL 3: KALIKAN 2 STRUK (KPK) ATAU SELISIH BERTANDA LAWAN (+)
+            {
+                level: 3,
+                category: "Retribusi Parkir Kendaraan",
+                story: "Di area parkir pasar terdapat 2 Motor dan 3 Mobil dengan total tarif parkir Rp19.000. Di blok lain terdapat 3 Motor dan 2 Mobil dengan total tarif parkir Rp16.000.",
+                itemX: { name: "Tarif 1 Motor", short: "Motor", icon: "🏍️" },
+                itemY: { name: "Tarif 1 Mobil", short: "Mobil", icon: "🚗" },
+                a1: 2, sign1: 1, b1: 3, c1: 19000,
+                a2: 3, sign2: 1, b2: 2, c2: 16000,
+                ansX: 2000, ansY: 5000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Samakan Motor ke KPK(2,3)=6 dengan mengalikan Struk A (×3) dan Struk B (×2). Diperoleh 6x + 9y = 57.000 dan 6x + 4y = 32.000. Selisihnya 5y = 25.000 → Mobil = Rp5.000 & Motor = Rp2.000."
+            },
+            {
+                level: 3,
+                category: "Toko Buku & Majalah Edukasi",
+                story: "Perpustakaan membeli 3 Novel Remaja dan 2 Majalah Sains seharga Rp130.000. Bulan berikutnya membeli 2 Novel Remaja dan 3 Majalah Sains seharga Rp120.000.",
+                itemX: { name: "Novel Remaja", short: "Novel", icon: "📘" },
+                itemY: { name: "Majalah Sains", short: "Majalah", icon: "📰" },
+                a1: 3, sign1: 1, b1: 2, c1: 130000,
+                a2: 2, sign2: 1, b2: 3, c2: 120000,
+                ansX: 30000, ansY: 20000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Kalikan Struk A (×2) menjadi 6x + 4y = 260.000 dan Struk B (×3) menjadi 6x + 9y = 360.000. Selisihnya 5y = 100.000 → Majalah = Rp20.000 & Novel = Rp30.000."
+            },
+            {
+                level: 3,
+                category: "Teka-Teki Kasir & Potongan Voucher",
+                story: "Harga 2 Burger ditambah 1 Kentang Goreng adalah Rp35.000. Namun, harga 1 Burger dikurangi potongan harga 1 Kentang Goreng adalah Rp10.000 (ditulis x − y = 10.000).",
+                itemX: { name: "Harga Burger", short: "Burger", icon: "🍔" },
+                itemY: { name: "Kentang Goreng", short: "Kentang", icon: "🍟" },
+                a1: 2, sign1: 1, b1: 1, c1: 35000,
+                a2: 1, sign2: -1, b2: 1, c2: 10000,
+                ansX: 15000, ansY: 5000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Karena tanda variabel y berlawanan (+y dan −y), gunakan operasi TAMBAH (+) untuk mengeliminasi y: (2x + y) + (x − y) = 3x = 45.000 → Burger = Rp15.000 dan Kentang = Rp5.000!"
+            },
+            {
+                level: 3,
+                category: "Bengkel Sepeda & Suku Cadang",
+                story: "Biaya 3 Ban Dalam ditambah 2 Rantai Sepeda adalah Rp190.000. Sedangkan harga 2 Ban Dalam dikurangi harga 1 Rantai Sepeda adalah Rp80.000 (2x − y = 80.000).",
+                itemX: { name: "Ban Dalam", short: "Ban", icon: "🛞" },
+                itemY: { name: "Rantai Sepeda", short: "Rantai", icon: "⛓️" },
+                a1: 3, sign1: 1, b1: 2, c1: 190000,
+                a2: 2, sign2: -1, b2: 1, c2: 80000,
+                ansX: 50000, ansY: 20000,
+                unitPrefix: "Rp", unitSuffix: "",
+                explanation: "Gandakan Persamaan (2) dengan ×2 menjadi 4x − 2y = 160.000. Karena tanda y berlawanan (+2y dan −2y), gunakan operasi TAMBAH (+) sehingga 7x = 350.000 → Ban = Rp50.000 & Rantai = Rp20.000."
+            }
+        ];
+
+        // ==========================================
+        // 3. GAME STATE & LOBBY SETUP
+        // ==========================================
+        let gameMode = 'solo'; // 'solo' | 'duel'
+        let difficultyLevel = 1; // 1, 2, 3
+        let teamCount = 2;
+        let teams = [];
+        let activeTeamIdx = 0;
+        let currentRound = 1;
+        let totalRounds = 5;
+
+        // Current Active Scenario State
+        let currentCase = null;
+        let currentStage = 1;
+        let elimTarget = 'x';
+        let mult1 = 1;
+        let mult2 = 1;
+        let elimOp = null; // null until chosen in Stage 2B
+        let isColumnStruck = false;
+        let usedIndices = [];
+        let timerInterval = null;
+        let elapsedSeconds = 0;
+        let missionLives = 3;
+        let caseStartTime = 0;
+        let powerUpsUsed = { xray: false, balance: false, calc: false };
+
+        const TEAM_PRESETS = [
+            { avatar: '🕵️', defaultName: 'Detektif Aljabar' },
+            { avatar: '🧮', defaultName: 'Tim Eliminator' },
+            { avatar: '🚀', defaultName: 'Skuad Variabel X' },
+            { avatar: '💎', defaultName: 'Agen Solusi Y' }
+        ];
+
+        function spawnFloatingText(text, colorClass = 'text-emerald-300') {
+            const layer = document.getElementById('floating-fx-layer');
+            if (!layer) return;
+            const el = document.createElement('div');
+            el.className = `absolute left-1/2 top-1/3 -translate-x-1/2 font-heading font-black text-xl sm:text-2xl ${colorClass} drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] animate-float-up whitespace-nowrap`;
+            el.textContent = text;
+            layer.appendChild(el);
+            setTimeout(() => el.remove(), 1150);
+        }
+
+        function spawnConfettiBurst() {
+            const layer = document.getElementById('floating-fx-layer');
+            if (!layer) return;
+            const colors = ['#38bdf8', '#22d3ee', '#34d399', '#fbbf24', '#f43f5e'];
+            for (let i = 0; i < 24; i++) {
+                const dot = document.createElement('span');
+                const size = 6 + Math.random() * 6;
+                const startX = 20 + Math.random() * 60;
+                const driftX = (Math.random() - 0.5) * 180;
+                const driftY = -40 - Math.random() * 140;
+                dot.style.cssText = `
+                    position: absolute;
+                    left: ${startX}%;
+                    top: 55%;
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: ${colors[i % colors.length]};
+                    border-radius: ${i % 2 === 0 ? '50%' : '2px'};
+                    transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.95s ease-out;
+                    opacity: 1;
+                `;
+                layer.appendChild(dot);
+                requestAnimationFrame(() => {
+                    dot.style.transform = `translate(${driftX}px, ${driftY}px) rotate(${Math.random() * 360}deg)`;
+                    dot.style.opacity = '0';
+                });
+                setTimeout(() => dot.remove(), 1000);
+            }
+        }
+
+        function renderLivesUI() {
+            const container = document.getElementById('lives-container');
+            if (!container) return;
+            container.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const span = document.createElement('span');
+                span.className = i < missionLives ? 'text-sm transition-transform scale-100' : 'text-sm opacity-25 grayscale transition-all scale-90';
+                span.textContent = i < missionLives ? '❤️' : '🖤';
+                container.appendChild(span);
+            }
+        }
+
+        function updatePowerUpButtonsUI() {
+            const map = {
+                xray: { id: 'powerup-xray', validStage: 1 },
+                balance: { id: 'powerup-balance', validStage: 2 },
+                calc: { id: 'powerup-calc', validStage: 2 }
+            };
+            Object.keys(map).forEach(key => {
+                const btn = document.getElementById(map[key].id);
+                if (!btn) return;
+                if (powerUpsUsed[key]) {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-40', 'cursor-not-allowed', 'line-through');
+                } else {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-40', 'cursor-not-allowed', 'line-through');
+                }
+            });
+        }
+
+        function usePowerUp(type) {
+            if (powerUpsUsed[type]) return;
+            if (type === 'xray' && currentStage !== 1) {
+                playTone('wrong');
+                showFeedback(false, '⚠️ Kartu <strong>X-Ray Struk</strong> hanya bisa digunakan pada <strong>Tahap 1 (Pemodelan Struk)</strong>.');
+                return;
+            }
+            if (type === 'balance' && (currentStage !== 2 || !document.getElementById('stage-2b-box').classList.contains('hidden'))) {
+                playTone('wrong');
+                showFeedback(false, '⚠️ Kartu <strong>Setara Instan</strong> hanya bisa digunakan saat menyamakan koefisien di <strong>Langkah 2A</strong>.');
+                return;
+            }
+            if (type === 'calc' && (currentStage !== 2 || document.getElementById('stage-2b-box').classList.contains('hidden'))) {
+                playTone('wrong');
+                showFeedback(false, '⚠️ Kartu <strong>Kalkulator Kasir</strong> hanya bisa digunakan pada lembar bersusun <strong>Langkah 2B</strong>.');
+                return;
+            }
+
+            playTone('correct');
+            powerUpsUsed[type] = true;
+            updatePowerUpButtonsUI();
+            spawnFloatingText('⚡ ALAT DETEKTIF AKTIF!', 'text-amber-300');
+
+            if (type === 'xray') {
+                document.getElementById('input-a1').value = String(currentCase.a1);
+                document.getElementById('input-b1').value = String(currentCase.b1);
+                showFeedback(true, `🔍 <strong>X-Ray Struk Berhasil!</strong> Persamaan (1) terungkap otomatis: <strong>${formatAlgebraString(currentCase.a1, currentCase.sign1, currentCase.b1, currentCase.c1)}</strong>. Sekarang lengkapi Persamaan (2)!`);
+            } else if (type === 'balance') {
+                const targetA = elimTarget === 'x' ? currentCase.a1 : currentCase.b1;
+                const targetB = elimTarget === 'x' ? currentCase.a2 : currentCase.b2;
+                let foundM1 = 1, foundM2 = 1;
+                outer: for (let m1 = 1; m1 <= 4; m1++) {
+                    for (let m2 = 1; m2 <= 4; m2++) {
+                        if (targetA * m1 === targetB * m2) {
+                            foundM1 = m1;
+                            foundM2 = m2;
+                            break outer;
+                        }
+                    }
+                }
+                setMultiplier(1, foundM1, true);
+                setMultiplier(2, foundM2, true);
+                showFeedback(true, `⚖️ <strong>Setara Instan Berhasil!</strong> Pengali disetel ke <strong>×${foundM1}</strong> dan <strong>×${foundM2}</strong> sehingga koefisien <strong>${elimTarget}</strong> sama besar. Klik tombol Kunci di bawah!`);
+            } else if (type === 'calc') {
+                const sc1 = currentCase.c1 * mult1;
+                const sc2 = currentCase.c2 * mult2;
+                const opToUse = elimOp || (
+                    elimTarget === 'x'
+                        ? '-'
+                        : (currentCase.sign1 === currentCase.sign2 ? '-' : '+')
+                );
+                if (!elimOp) selectElimOperation(opToUse);
+                const resC = opToUse === '-' ? (sc1 - sc2) : (sc1 + sc2);
+                document.getElementById('manual-res-c').value = String(resC);
+                showFeedback(true, `🧮 <strong>Kalkulator Kasir Berhasil!</strong> Operasi <strong>${opToUse}</strong> dipilih dan hasil ruas kanan terisi otomatis (<strong>${resC.toLocaleString('id-ID')}</strong>). Tinggal coret suku yang sama dan isi sisa koefisiennya!`);
+            }
+        }
+
+        function handleMistakePenalty(customMessage) {
+            playTone('wrong');
+            const board = document.getElementById('scenario-board');
+            board.classList.add('animate-shake');
+            setTimeout(() => board.classList.remove('animate-shake'), 420);
+
+            teams[activeTeamIdx].streak = 0;
+            missionLives = Math.max(0, missionLives - 1);
+            renderLivesUI();
+            updateComboBadgeUI();
+            updateLeaderboardUI();
+
+            if (missionLives === 0) {
+                spawnFloatingText('💔 NYAWA HABIS!', 'text-rose-400');
+                showFeedback(false, `💔 <strong>Kesempatan Misi Habis!</strong> Jangan khawatir, perhatikan pembahasannya: ${currentCase.explanation}<br><em>Berlanjut ke kasus berikutnya...</em>`);
+                setTimeout(() => {
+                    nextTurnOrEndGame();
+                }, 3200);
+                return true;
+            }
+
+            spawnFloatingText('−1 ❤️', 'text-rose-400');
+            showFeedback(false, `${customMessage} <span class="inline-block mt-1 text-xs text-rose-200">(Sisa kesempatan: ${missionLives} ❤️)</span>`);
+            return false;
+        }
+
+        function updateComboBadgeUI() {
+            const badge = document.getElementById('combo-badge');
+            const streak = teams[activeTeamIdx]?.streak || 0;
+            if (!badge) return;
+            if (streak >= 2) {
+                const mult = streak >= 3 ? '×2.0' : '×1.5';
+                badge.textContent = `🔥 Kombo ${streak}x (${mult})`;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+        renderLobbyPlayersInput();
+
+        // ==========================================
+        // 4. START GAME & TIMER HELPERS
+        // ==========================================
+        function formatRupiah(num) {
+            const absVal = Math.abs(num);
+            const sign = num < 0 ? '-' : '';
+            return `${sign}Rp${absVal.toLocaleString('id-ID')}`;
+        }
+
+        function startElapsedTimer() {
+            clearInterval(timerInterval);
+            elapsedSeconds = 0;
+            updateTimerText();
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                updateTimerText();
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+            const secs = String(elapsedSeconds % 60).padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        function startGame() {
+            playTone('click');
+            const count = gameMode === 'solo' ? 1 : teamCount;
+            teams = [];
+            for (let i = 0; i < count; i++) {
+                const inputEl = document.getElementById(`team-name-input-${i}`);
+                const name = (inputEl && inputEl.value.trim()) ? inputEl.value.trim() : (gameMode === 'solo' ? 'Siswa Hebat' : `Kelompok ${i + 1}`);
+                teams.push({
+                    id: i,
+                    name: name,
+                    avatar: TEAM_PRESETS[i].avatar,
+                    score: 0,
+                    streak: 0,
+                    solved: 0
+                });
+            }
+
+            activeTeamIdx = 0;
+            currentRound = 1;
+            totalRounds = gameMode === 'solo' ? 5 : 3;
+            usedIndices = [];
+            powerUpsUsed = { xray: false, balance: false, calc: false };
+
+            document.getElementById('game-setup-card').classList.add('hidden');
+            document.getElementById('game-arena').classList.remove('hidden');
+
+            startElapsedTimer();
+            updatePowerUpButtonsUI();
+            updateLeaderboardUI();
+            loadScenario();
+        }
+
+        function resetToSetup() {
+            playTone('click');
+            clearInterval(timerInterval);
+            document.getElementById('game-arena').classList.add('hidden');
+            document.getElementById('game-setup-card').classList.remove('hidden');
+        }
+
+        function pickScenario() {
+            const pool = CONTEXTUAL_SCENARIOS
+                .map((item, idx) => ({ item, idx }))
+                .filter(entry => entry.item.level === difficultyLevel && !usedIndices.includes(entry.idx));
+
+            let chosenPool = pool;
+            if (chosenPool.length === 0) {
+                usedIndices = [];
+                chosenPool = CONTEXTUAL_SCENARIOS
+                    .map((item, idx) => ({ item, idx }))
+                    .filter(entry => entry.item.level === difficultyLevel);
+            }
+
+            const pick = chosenPool[Math.floor(Math.random() * chosenPool.length)];
+            usedIndices.push(pick.idx);
+            return pick.item;
+        }
+
+        function renderItemBadges(container, countX, itemX, signY, countY, itemY) {
+            container.innerHTML = '';
+            for (let i = 0; i < countX; i++) {
+                const badge = document.createElement('span');
+                badge.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-400/35 text-xs font-semibold text-sky-200';
+                badge.innerHTML = `${itemX.icon} <span>${itemX.short}</span>`;
+                container.appendChild(badge);
+            }
+
+            const sep = document.createElement('span');
+            sep.className = `font-mono font-extrabold text-sm px-1 ${signY === 1 ? 'text-slate-400' : 'text-rose-400'}`;
+            sep.textContent = signY === 1 ? '+' : '−';
+            container.appendChild(sep);
+
+            for (let j = 0; j < countY; j++) {
+                const badge = document.createElement('span');
+                badge.className = signY === 1
+                    ? 'inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/35 text-xs font-semibold text-cyan-200'
+                    : 'inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-500/20 border border-rose-400/35 text-xs font-semibold text-rose-200';
+                badge.innerHTML = `${itemY.icon} <span>${itemY.short}</span>`;
+                container.appendChild(badge);
+            }
+        }
+
+        // ==========================================
+        // 5. LOAD SCENARIO & STAGE 1 MODELING
+        // ==========================================
+        function loadScenario() {
+            currentCase = pickScenario();
+            currentStage = 1;
+            elimTarget = 'x';
+            mult1 = 1;
+            mult2 = 1;
+            elimOp = null;
+            isColumnStruck = false;
+            missionLives = 3;
+            caseStartTime = elapsedSeconds;
+
+            const team = teams[activeTeamIdx];
+            document.getElementById('active-team-avatar').textContent = team.avatar;
+            document.getElementById('active-team-name').textContent = team.name;
+            document.getElementById('round-badge').textContent = `Misi ${currentRound} / ${totalRounds}`;
+            document.getElementById('level-badge').textContent = `Level ${difficultyLevel}`;
+            document.getElementById('detective-badge').textContent = `📁 KASUS #0${currentRound}`;
+
+            renderLivesUI();
+            updateComboBadgeUI();
+
+            // Update Step Dots
+            updateStageDots(1);
+
+            // Populate Story & Variable Meanings
+            document.getElementById('scenario-category').innerHTML = `<i data-lucide="store" class="w-4 h-4"></i> ${currentCase.category}`;
+            document.getElementById('scenario-story-text').textContent = currentCase.story;
+            document.getElementById('var-x-meaning').textContent = `${currentCase.itemX.icon} ${currentCase.itemX.name}`;
+            document.getElementById('var-y-meaning').textContent = `${currentCase.itemY.icon} ${currentCase.itemY.name}`;
+
+            document.getElementById('concept-hint-box').classList.add('hidden');
+            document.getElementById('stage-feedback').classList.add('hidden');
+
+            // Populate Stage 1 Receipts
+            document.getElementById('s1-total-display').textContent = formatRupiah(currentCase.c1);
+            document.getElementById('s2-total-display').textContent = formatRupiah(currentCase.c2);
+
+            renderItemBadges(
+                document.getElementById('s1-visual-items'),
+                currentCase.a1, currentCase.itemX,
+                currentCase.sign1, currentCase.b1, currentCase.itemY
+            );
+            renderItemBadges(
+                document.getElementById('s2-visual-items'),
+                currentCase.a2, currentCase.itemX,
+                currentCase.sign2, currentCase.b2, currentCase.itemY
+            );
+
+            const opWord1 = currentCase.sign1 === 1 ? 'ditambah' : 'dikurangi potongan';
+            const opWord2 = currentCase.sign2 === 1 ? 'ditambah' : 'dikurangi potongan';
+            document.getElementById('s1-caption').textContent = `${currentCase.a1} ${currentCase.itemX.short} ${opWord1} ${currentCase.b1} ${currentCase.itemY.short} = ${formatRupiah(currentCase.c1)}`;
+            document.getElementById('s2-caption').textContent = `${currentCase.a2} ${currentCase.itemX.short} ${opWord2} ${currentCase.b2} ${currentCase.itemY.short} = ${formatRupiah(currentCase.c2)}`;
+
+            // Reset Stage 1 Inputs
+            document.getElementById('input-a1').value = '0';
+            document.getElementById('input-b1').value = '0';
+            document.getElementById('input-a2').value = '0';
+            document.getElementById('input-b2').value = '0';
+            document.getElementById('eq1-sign-display').textContent = currentCase.sign1 === 1 ? '+' : '−';
+            document.getElementById('eq2-sign-display').textContent = currentCase.sign2 === 1 ? '+' : '−';
+            document.getElementById('eq1-rhs-label').textContent = currentCase.c1.toLocaleString('id-ID');
+            document.getElementById('eq2-rhs-label').textContent = currentCase.c2.toLocaleString('id-ID');
+
+            // Show Stage 1, Hide Stages 2 & 3
+            document.getElementById('stage-1-panel').classList.remove('hidden');
+            document.getElementById('stage-2-panel').classList.add('hidden');
+            document.getElementById('stage-3-panel').classList.add('hidden');
+
+            lucide.createIcons();
+        }
+
+        function checkStage1Modeling() {
+            const a1 = parseInt(document.getElementById('input-a1').value, 10);
+            const b1 = parseInt(document.getElementById('input-b1').value, 10);
+            const a2 = parseInt(document.getElementById('input-a2').value, 10);
+            const b2 = parseInt(document.getElementById('input-b2').value, 10);
+
+            if (a1 === currentCase.a1 && b1 === currentCase.b1 && a2 === currentCase.a2 && b2 === currentCase.b2) {
+                playTone('correct');
+                teams[activeTeamIdx].score += 40;
+                updateLeaderboardUI();
+                spawnFloatingText('+40 PTS! 🎯', 'text-sky-300');
+
+                showFeedback(true, `✅ <strong>Model Matematika Tepat! (+40 Poin)</strong> Kamu berhasil mengubah struk belanja menjadi sistem persamaan:<br>Persamaan (1): <strong>${formatAlgebraString(a1, currentCase.sign1, b1, currentCase.c1)}</strong> &amp; Persamaan (2): <strong>${formatAlgebraString(a2, currentCase.sign2, b2, currentCase.c2)}</strong>.`);
+
+                setTimeout(() => {
+                    document.getElementById('stage-feedback').classList.add('hidden');
+                    enterStage2();
+                }, 1350);
+            } else {
+                handleMistakePenalty(`❌ <strong>Model Belum Sesuai Struk!</strong> Hitung kembali jumlah ikon <strong>${currentCase.itemX.short} (x)</strong> dan <strong>${currentCase.itemY.short} (y)</strong> di Struk (1) maupun Struk (2).`);
+            }
+        }
+
+        function updateStageDots(activeStep) {
+            [1, 2, 3].forEach(step => {
+                const dot = document.getElementById(`step-dot-${step}`);
+                if (step < activeStep) {
+                    dot.className = 'w-6 h-6 rounded-full bg-emerald-400 text-slate-950 font-heading font-extrabold text-xs flex items-center justify-center';
+                    dot.textContent = '✓';
+                } else if (step === activeStep) {
+                    dot.className = 'w-6 h-6 rounded-full bg-sky-400 text-slate-950 font-heading font-extrabold text-xs flex items-center justify-center shadow-glow-sky';
+                    dot.textContent = step;
+                } else {
+                    dot.className = 'w-6 h-6 rounded-full bg-slate-800 text-slate-400 font-heading font-extrabold text-xs flex items-center justify-center';
+                    dot.textContent = step;
+                }
+            });
+        }
+
+        function toggleConceptHint() {
+            playTone('click');
+            const box = document.getElementById('concept-hint-box');
+            if (!box.classList.contains('hidden')) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            if (currentStage === 1) {
+                box.innerHTML = `💡 <strong>Petunjuk Tahap 1:</strong> Hitung banyak ikon <strong>${currentCase.itemX.short} (x)</strong> dan <strong>${currentCase.itemY.short} (y)</strong> pada masing-masing struk, lalu pilih angkanya pada dropdown persamaan.`;
+            } else if (currentStage === 2) {
+                box.innerHTML = `💡 <strong>Petunjuk Tahap 2:</strong> (2A) Kalikan persamaan hingga koefisien variabel target sama besar. (2B) Pilih <strong>−</strong> jika tandanya sama (misal +2y dan +2y), atau <strong>+</strong> jika tandanya berlawanan (+2y dan −2y), klik suku yang sama untuk mencoretnya, lalu kurangkan/jumlahkan suku yang tersisa secara bersusun!`;
+            } else {
+                box.innerHTML = `💡 <strong>Petunjuk Tahap 3:</strong> Bagi total sisa harga dengan koefisien variabel yang tersisa untuk mendapatkan harga 1 barang, lalu substitusikan nilai tersebut ke Persamaan (1) atau (2) untuk menghitung harga barang kedua.`;
+            }
+        }
+
+        function showFeedback(isSuccess, message) {
+            const box = document.getElementById('stage-feedback');
+            box.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-300', 'bg-rose-500/15', 'border-rose-500/40', 'text-rose-300');
+            if (isSuccess) {
+                box.classList.add('bg-emerald-500/15', 'border', 'border-emerald-400/40', 'text-emerald-300');
+            } else {
+                box.classList.add('bg-rose-500/15', 'border', 'border-rose-500/40', 'text-rose-300');
+            }
+            box.innerHTML = message;
+        }
+
+        // ==========================================
+        // 6. STAGE 2 MANUAL ELIMINATION ENGINE
+        // ==========================================
+        function enterStage2() {
+            currentStage = 2;
+            updateStageDots(2);
+
+            document.getElementById('stage-1-panel').classList.add('hidden');
+            document.getElementById('stage-2-panel').classList.remove('hidden');
+            document.getElementById('stage-2a-box').classList.remove('hidden');
+            document.getElementById('stage-2b-box').classList.add('hidden');
+
+            document.getElementById('elim-target-x').textContent = `x (${currentCase.itemX.short})`;
+            document.getElementById('elim-target-y').textContent = `y (${currentCase.itemY.short})`;
+
+            selectElimTarget('x', true);
+            setMultiplier(1, 1, true);
+            setMultiplier(2, 1, true);
+            updateScaledStage2UI();
+        }
+
+        function selectElimTarget(target, silent = false) {
+            if (!silent) playTone('click');
+            elimTarget = target;
+            const btnX = document.getElementById('elim-target-x');
+            const btnY = document.getElementById('elim-target-y');
+
+            if (target === 'x') {
+                btnX.className = 'py-2.5 px-2 rounded-xl font-heading font-bold text-xs bg-sky-400 text-slate-950 shadow-glow-sky transition-all truncate';
+                btnY.className = 'py-2.5 px-2 rounded-xl font-heading font-bold text-xs bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all truncate';
+            } else {
+                btnY.className = 'py-2.5 px-2 rounded-xl font-heading font-bold text-xs bg-cyan-400 text-slate-950 shadow-glow-cyan transition-all truncate';
+                btnX.className = 'py-2.5 px-2 rounded-xl font-heading font-bold text-xs bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all truncate';
+            }
+            updateScaledStage2UI();
+        }
+
+        function setMultiplier(strukNum, factor, silent = false) {
+            if (!silent) playTone('click');
+            if (strukNum === 1) mult1 = factor;
+            else mult2 = factor;
+
+            [1, 2, 3, 4].forEach(f => {
+                const btn = document.getElementById(`m${strukNum}-btn-${f}`);
+                const activeColor = strukNum === 1 ? 'bg-sky-400 text-slate-950' : 'bg-cyan-400 text-slate-950';
+                btn.className = (f === factor)
+                    ? `px-2.5 py-1 rounded-lg ${activeColor} font-mono font-bold`
+                    : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono font-bold';
+            });
+            updateScaledStage2UI();
+        }
+
+        function formatAlgebraString(a, signB, b, c) {
+            const xStr = a === 1 ? 'x' : `${a}x`;
+            const sStr = signB === 1 ? '+' : '−';
+            const yStr = b === 1 ? 'y' : `${b}y`;
+            return `${xStr} ${sStr} ${yStr} = ${c.toLocaleString('id-ID')}`;
+        }
+
+        function updateScaledStage2UI() {
+            const sa1 = currentCase.a1 * mult1;
+            const sb1 = currentCase.b1 * mult1;
+            const sc1 = currentCase.c1 * mult1;
+
+            const sa2 = currentCase.a2 * mult2;
+            const sb2 = currentCase.b2 * mult2;
+            const sc2 = currentCase.c2 * mult2;
+
+            document.getElementById('lbl-mult-1').textContent = mult1;
+            document.getElementById('lbl-mult-2').textContent = mult2;
+            document.getElementById('scaled-eq1-text').textContent = formatAlgebraString(sa1, currentCase.sign1, sb1, sc1);
+            document.getElementById('scaled-eq2-text').textContent = formatAlgebraString(sa2, currentCase.sign2, sb2, sc2);
+
+            renderItemBadges(document.getElementById('scaled-visual-1'), sa1, currentCase.itemX, currentCase.sign1, sb1, currentCase.itemY);
+            renderItemBadges(document.getElementById('scaled-visual-2'), sa2, currentCase.itemX, currentCase.sign2, sb2, currentCase.itemY);
+
+            const count1 = elimTarget === 'x' ? sa1 : sb1;
+            const count2 = elimTarget === 'x' ? sa2 : sb2;
+            const itemLabel = elimTarget === 'x' ? currentCase.itemX.short : currentCase.itemY.short;
+            const statusPill = document.getElementById('s2-match-status');
+
+            if (count1 === count2) {
+                statusPill.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+                statusPill.textContent = `✓ Koefisien ${elimTarget} (${itemLabel}) sudah sama: ${count1} = ${count2}`;
+            } else {
+                statusPill.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+                statusPill.textContent = `Koefisien ${elimTarget}: ${count1} vs ${count2} (samakan dulu)`;
+            }
+        }
+
+        function lockAlignedEquations() {
+            const sa1 = currentCase.a1 * mult1;
+            const sb1 = currentCase.b1 * mult1;
+            const sa2 = currentCase.a2 * mult2;
+            const sb2 = currentCase.b2 * mult2;
+
+            const count1 = elimTarget === 'x' ? sa1 : sb1;
+            const count2 = elimTarget === 'x' ? sa2 : sb2;
+
+            if (count1 !== count2) {
+                playTone('wrong');
+                const board = document.getElementById('scenario-board');
+                board.classList.add('animate-shake');
+                setTimeout(() => board.classList.remove('animate-shake'), 420);
+
+                const itemLabel = elimTarget === 'x' ? currentCase.itemX.short : currentCase.itemY.short;
+                showFeedback(false, `⚠️ <strong>Koefisien ${elimTarget} (${itemLabel}) Belum Sama!</strong> Persamaan (1) memiliki <strong>${count1}${elimTarget}</strong> sedangkan Persamaan (2) memiliki <strong>${count2}${elimTarget}</strong>. Atur pengali (×1, ×2, ×3, ×4) agar keduanya sama besar.`);
+                return;
+            }
+
+            playTone('correct');
+            document.getElementById('stage-feedback').classList.add('hidden');
+            enterStage2BWorksheet();
+        }
+
+        function backToStage2A() {
+            playTone('click');
+            document.getElementById('stage-feedback').classList.add('hidden');
+            document.getElementById('stage-2b-box').classList.add('hidden');
+            document.getElementById('stage-2a-box').classList.remove('hidden');
+            document.getElementById('s2-match-status').textContent = 'Langkah 2A: Samakan Koefisien';
+        }
+
+        function enterStage2BWorksheet() {
+            elimOp = null;
+            isColumnStruck = false;
+
+            document.getElementById('stage-2a-box').classList.add('hidden');
+            document.getElementById('stage-2b-box').classList.remove('hidden');
+            document.getElementById('s2-match-status').textContent = 'Langkah 2B: Susun ke Bawah & Coret Manual';
+
+            const sa1 = currentCase.a1 * mult1;
+            const sb1 = currentCase.b1 * mult1;
+            const sc1 = currentCase.c1 * mult1;
+
+            const sa2 = currentCase.a2 * mult2;
+            const sb2 = currentCase.b2 * mult2;
+            const sc2 = currentCase.c2 * mult2;
+
+            const x1El = document.getElementById('ws-col-x1');
+            const y1El = document.getElementById('ws-col-y1');
+            const c1El = document.getElementById('ws-col-c1');
+
+            const x2El = document.getElementById('ws-col-x2');
+            const y2El = document.getElementById('ws-col-y2');
+            const c2El = document.getElementById('ws-col-c2');
+
+            x1El.className = 'col-span-3 py-1.5 px-2 rounded-lg cursor-pointer hover:bg-slate-800/80 text-sky-300 transition-all';
+            y1El.className = 'col-span-4 py-1.5 px-2 rounded-lg cursor-pointer hover:bg-slate-800/80 text-cyan-300 transition-all';
+            x2El.className = 'col-span-3 py-1.5 px-2 rounded-lg cursor-pointer hover:bg-slate-800/80 text-sky-300 transition-all';
+            y2El.className = 'col-span-4 py-1.5 px-2 rounded-lg cursor-pointer hover:bg-slate-800/80 text-cyan-300 transition-all';
+
+            x1El.textContent = `${sa1}x`;
+            y1El.textContent = `${currentCase.sign1 === 1 ? '+' : '−'} ${sb1}y`;
+            c1El.textContent = sc1.toLocaleString('id-ID');
+
+            x2El.textContent = `${sa2}x`;
+            y2El.textContent = `${currentCase.sign2 === 1 ? '+' : '−'} ${sb2}y`;
+            c2El.textContent = sc2.toLocaleString('id-ID');
+
+            // Reset operation buttons & badge
+            document.getElementById('elim-op-sub').className = 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-sm bg-slate-800 text-slate-300 border border-slate-700 hover:border-amber-400 transition-all';
+            document.getElementById('elim-op-add').className = 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-sm bg-slate-800 text-slate-300 border border-slate-700 hover:border-emerald-400 transition-all';
+            document.getElementById('ws-active-op-badge').textContent = '?';
+
+            // Reset bottom result inputs
+            const slotX = document.getElementById('ws-res-slot-x');
+            const slotY = document.getElementById('ws-res-slot-y');
+            slotX.innerHTML = `<input type="number" id="manual-res-x" placeholder="?" class="w-16 sm:w-20 bg-slate-900 border-2 border-sky-400/60 rounded-lg py-1.5 px-2 text-center text-white font-bold text-sm sm:text-base focus:outline-none focus:border-sky-300" /><span class="text-sky-400 font-bold">x</span>`;
+            slotY.innerHTML = `<input type="number" id="manual-res-y" placeholder="?" class="w-16 sm:w-20 bg-slate-900 border-2 border-cyan-400/60 rounded-lg py-1.5 px-2 text-center text-white font-bold text-sm sm:text-base focus:outline-none focus:border-cyan-300" /><span class="text-cyan-400 font-bold">y</span>`;
+            document.getElementById('manual-res-c').value = '';
+
+            updateWorksheetGuidePills();
+        }
+
+        function updateWorksheetGuidePills() {
+            const pOp = document.getElementById('guide-pill-op');
+            const pSlash = document.getElementById('guide-pill-slash');
+            const pCalc = document.getElementById('guide-pill-calc');
+
+            if (!elimOp) {
+                pOp.className = 'p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200';
+                pSlash.className = 'p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400';
+                pCalc.className = 'p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400';
+            } else if (!isColumnStruck) {
+                pOp.className = 'p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-300';
+                pSlash.className = 'p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200';
+                pCalc.className = 'p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400';
+            } else {
+                pOp.className = 'p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-300';
+                pSlash.className = 'p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-300';
+                pCalc.className = 'p-2.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-200';
+            }
+        }
+
+        function selectElimOperation(op) {
+            elimOp = op;
+            const subBtn = document.getElementById('elim-op-sub');
+            const addBtn = document.getElementById('elim-op-add');
+            const badge = document.getElementById('ws-active-op-badge');
+
+            if (op === '-') {
+                subBtn.className = 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-sm bg-amber-400 text-slate-950 shadow-glow-amber transition-all';
+                addBtn.className = 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-sm bg-slate-800 text-slate-300 border border-slate-700 hover:border-emerald-400 transition-all';
+                badge.textContent = '−';
+                badge.className = 'ml-2 w-8 h-8 rounded-full bg-amber-400 text-slate-950 font-extrabold text-lg flex items-center justify-center shrink-0 shadow-glow-amber';
+            } else {
+                addBtn.className = 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-sm bg-emerald-400 text-slate-950 shadow-glow-emerald transition-all';
+                subBtn.className = 'px-3.5 py-1.5 rounded-lg font-mono font-extrabold text-sm bg-slate-800 text-slate-300 border border-slate-700 hover:border-amber-400 transition-all';
+                badge.textContent = '+';
+                badge.className = 'ml-2 w-8 h-8 rounded-full bg-emerald-400 text-slate-950 font-extrabold text-lg flex items-center justify-center shrink-0 shadow-glow-emerald';
+            }
+
+            // Reset strike state if user changes operation
+            isColumnStruck = false;
+            document.getElementById('ws-col-x1').classList.remove('term-cancelled');
+            document.getElementById('ws-col-x2').classList.remove('term-cancelled');
+            document.getElementById('ws-col-y1').classList.remove('term-cancelled');
+            document.getElementById('ws-col-y2').classList.remove('term-cancelled');
+            document.getElementById('ws-res-slot-x').innerHTML = `<input type="number" id="manual-res-x" placeholder="?" class="w-16 sm:w-20 bg-slate-900 border-2 border-sky-400/60 rounded-lg py-1.5 px-2 text-center text-white font-bold text-sm sm:text-base focus:outline-none focus:border-sky-300" /><span class="text-sky-400 font-bold">x</span>`;
+            document.getElementById('ws-res-slot-y').innerHTML = `<input type="number" id="manual-res-y" placeholder="?" class="w-16 sm:w-20 bg-slate-900 border-2 border-cyan-400/60 rounded-lg py-1.5 px-2 text-center text-white font-bold text-sm sm:text-base focus:outline-none focus:border-cyan-300" /><span class="text-cyan-400 font-bold">y</span>`;
+
+            playTone('click');
+            document.getElementById('stage-feedback').classList.add('hidden');
+            updateWorksheetGuidePills();
+        }
+
+        function tryStrikeColumn(colVar) {
+            if (!elimOp) {
+                playTone('wrong');
+                showFeedback(false, `⚠️ <strong>Pilih Tanda Operasi Dulu!</strong> Tekan tombol <strong>− (Kurang)</strong> atau <strong>+ (Tambah)</strong> di sebelah kanan atas lembar kerja sebelum mencoret suku.`);
+                return;
+            }
+
+            const sa1 = currentCase.a1 * mult1;
+            const signedB1 = currentCase.sign1 * currentCase.b1 * mult1;
+            const sa2 = currentCase.a2 * mult2;
+            const signedB2 = currentCase.sign2 * currentCase.b2 * mult2;
+
+            const resultCoeff = colVar === 'x'
+                ? (elimOp === '-' ? sa1 - sa2 : sa1 + sa2)
+                : (elimOp === '-' ? signedB1 - signedB2 : signedB1 + signedB2);
+
+            if (resultCoeff !== 0) {
+                playTone('wrong');
+                const t1 = colVar === 'x' ? `${sa1}x` : `${currentCase.sign1 === 1 ? '+' : '−'}${currentCase.b1 * mult1}y`;
+                const t2 = colVar === 'x' ? `${sa2}x` : `${currentCase.sign2 === 1 ? '+' : '−'}${currentCase.b2 * mult2}y`;
+                showFeedback(false, `⚠️ <strong>Suku ${colVar} Tidak Habis Menjadi 0!</strong> Perhatikan: (${t1}) ${elimOp} (${t2}) = ${resultCoeff}${colVar} (bukan 0). Pastikan kamu mengklik variabel yang koefisiennya sama dan memilih operasi <strong>−</strong> (jika tanda sama) atau <strong>+</strong> (jika tanda berlawanan).`);
+                return;
+            }
+
+            // Valid strike-through!
+            playTone('eliminate');
+            isColumnStruck = true;
+            document.getElementById('stage-feedback').classList.add('hidden');
+
+            if (colVar === 'x') {
+                document.getElementById('ws-col-x1').classList.add('term-cancelled');
+                document.getElementById('ws-col-x2').classList.add('term-cancelled');
+                document.getElementById('ws-res-slot-x').innerHTML = `<span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-bold text-xs sm:text-sm">0 (Tereliminasi)</span>`;
+                const inputY = document.getElementById('manual-res-y');
+                if (inputY) inputY.focus();
+            } else {
+                document.getElementById('ws-col-y1').classList.add('term-cancelled');
+                document.getElementById('ws-col-y2').classList.add('term-cancelled');
+                document.getElementById('ws-res-slot-y').innerHTML = `<span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 font-bold text-xs sm:text-sm">0 (Tereliminasi)</span>`;
+                const inputX = document.getElementById('manual-res-x');
+                if (inputX) inputX.focus();
+            }
+
+            updateWorksheetGuidePills();
+        }
+
+        function verifyManualEliminationCalculation() {
+            if (!elimOp) {
+                playTone('wrong');
+                showFeedback(false, `⚠️ Pilih operasi <strong>− (Kurang)</strong> atau <strong>+ (Tambah)</strong> terlebih dahulu!`);
+                return;
+            }
+            if (!isColumnStruck) {
+                playTone('wrong');
+                showFeedback(false, `⚠️ <strong>Coret Suku yang Tereliminasi Dulu!</strong> Klik pada kolom variabel <strong>${elimTarget}</strong> di lembar susun ke bawah untuk mencoretnya menjadi 0.`);
+                return;
+            }
+
+            const sa1 = currentCase.a1 * mult1;
+            const signedB1 = currentCase.sign1 * currentCase.b1 * mult1;
+            const sc1 = currentCase.c1 * mult1;
+
+            const sa2 = currentCase.a2 * mult2;
+            const signedB2 = currentCase.sign2 * currentCase.b2 * mult2;
+            const sc2 = currentCase.c2 * mult2;
+
+            const expectedA = elimOp === '-' ? (sa1 - sa2) : (sa1 + sa2);
+            const expectedB = elimOp === '-' ? (signedB1 - signedB2) : (signedB1 + signedB2);
+            const expectedC = elimOp === '-' ? (sc1 - sc2) : (sc1 + sc2);
+
+            const userC = parseInt(document.getElementById('manual-res-c').value, 10);
+            let userRemCoeff = NaN;
+            let expectedRemCoeff = 0;
+            let remVar = '';
+
+            if (expectedA === 0) {
+                remVar = 'y';
+                expectedRemCoeff = expectedB;
+                const elY = document.getElementById('manual-res-y');
+                userRemCoeff = elY ? parseInt(elY.value, 10) : NaN;
+            } else {
+                remVar = 'x';
+                expectedRemCoeff = expectedA;
+                const elX = document.getElementById('manual-res-x');
+                userRemCoeff = elX ? parseInt(elX.value, 10) : NaN;
+            }
+
+            if (isNaN(userRemCoeff) || isNaN(userC)) {
+                playTone('wrong');
+                showFeedback(false, `⚠️ <strong>Lengkapi Semua Kotak Hasil!</strong> Isi koefisien variabel <strong>${remVar}</strong> dan hasil ruas kanan di bawah garis.`);
+                return;
+            }
+
+            if (userRemCoeff === expectedRemCoeff && userC === expectedC) {
+                playTone('correct');
+                teams[activeTeamIdx].score += 70;
+                updateLeaderboardUI();
+                spawnFloatingText('+70 PTS! ⚡', 'text-amber-300');
+
+                showFeedback(true, `🎉 <strong>Hitungan Eliminasi Bersusun Benar! (+70 Poin)</strong> Kamu memperoleh persamaan satu variabel: <strong>${expectedRemCoeff}${remVar} = ${expectedC.toLocaleString('id-ID')}</strong>.`);
+
+                setTimeout(() => {
+                    document.getElementById('stage-feedback').classList.add('hidden');
+                    enterStage3(expectedA, expectedB, expectedC);
+                }, 1350);
+            } else {
+                const term1 = remVar === 'x' ? sa1 : signedB1;
+                const term2 = remVar === 'x' ? sa2 : signedB2;
+                let errMsg = `❌ <strong>Perhitungan Belum Tepat!</strong> Cek kembali operasi bersusunmu:<br>`;
+                if (userRemCoeff !== expectedRemCoeff) {
+                    errMsg += `• Kolom <strong>${remVar}</strong>: hitung <strong>(${term1}) ${elimOp} (${term2})</strong>.<br>`;
+                }
+                if (userC !== expectedC) {
+                    errMsg += `• Ruas kanan: hitung <strong>${sc1.toLocaleString('id-ID')} ${elimOp} ${sc2.toLocaleString('id-ID')}</strong>.`;
+                }
+                handleMistakePenalty(errMsg);
+            }
+        }
+
+        // ==========================================
+        // 7. STAGE 3: SOLVE UNIT VALUES & CONCLUDE
+        // ==========================================
+        function enterStage3(resA, resB, resC) {
+            currentStage = 3;
+            updateStageDots(3);
+
+            document.getElementById('stage-2-panel').classList.add('hidden');
+            document.getElementById('stage-3-panel').classList.remove('hidden');
+
+            const remIcons = document.getElementById('remainder-visual-icons');
+            const remEqText = document.getElementById('remainder-equation-text');
+            remIcons.innerHTML = '';
+
+            document.getElementById('s3-label-x').textContent = `${currentCase.itemX.icon} ${currentCase.itemX.name}`;
+            document.getElementById('s3-label-y').textContent = `${currentCase.itemY.icon} ${currentCase.itemY.name}`;
+
+            const inX = document.getElementById('final-input-x');
+            const inY = document.getElementById('final-input-y');
+            inX.value = '';
+            inY.value = '';
+            inX.disabled = false;
+            inY.disabled = false;
+            document.getElementById('submit-final-values-btn').disabled = false;
+
+            if (resA === 0) {
+                // Y remains
+                const absB = Math.abs(resB);
+                const normC = resB < 0 ? -resC : resC;
+                for (let i = 0; i < absB; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-xs font-bold text-cyan-200';
+                    span.innerHTML = `${currentCase.itemY.icon} ${currentCase.itemY.short}`;
+                    remIcons.appendChild(span);
+                }
+                remEqText.textContent = `${resB === 1 ? '' : resB}y = ${resC.toLocaleString('id-ID')}`;
+                document.getElementById('stage3-bridge-prompt').innerHTML = `Dari hasil eliminasimu, <strong>${absB} ${currentCase.itemY.short}</strong> bernilai <strong>${formatRupiah(normC)}</strong>. Hitung nilai <strong>y</strong> terlebih dahulu, lalu substitusikan ke Persamaan (1) (<strong>${formatAlgebraString(currentCase.a1, currentCase.sign1, currentCase.b1, currentCase.c1)}</strong>) untuk mencari nilai <strong>x</strong>!`;
+            } else {
+                // X remains
+                const absA = Math.abs(resA);
+                const normC = resA < 0 ? -resC : resC;
+                for (let i = 0; i < absA; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-xs font-bold text-sky-200';
+                    span.innerHTML = `${currentCase.itemX.icon} ${currentCase.itemX.short}`;
+                    remIcons.appendChild(span);
+                }
+                remEqText.textContent = `${resA === 1 ? '' : resA}x = ${resC.toLocaleString('id-ID')}`;
+                document.getElementById('stage3-bridge-prompt').innerHTML = `Dari hasil eliminasimu, <strong>${absA} ${currentCase.itemX.short}</strong> bernilai <strong>${formatRupiah(normC)}</strong>. Hitung nilai <strong>x</strong> terlebih dahulu, lalu substitusikan ke Persamaan (1) (<strong>${formatAlgebraString(currentCase.a1, currentCase.sign1, currentCase.b1, currentCase.c1)}</strong>) untuk mencari nilai <strong>y</strong>!`;
+            }
+        }
+
+        function verifyFinalUnitPrices() {
+            const valX = parseInt(document.getElementById('final-input-x').value, 10);
+            const valY = parseInt(document.getElementById('final-input-y').value, 10);
+
+            if (isNaN(valX) || isNaN(valY)) {
+                playTone('wrong');
+                showFeedback(false, `⚠️ Isi kedua kotak nilai <strong>x</strong> dan <strong>y</strong> terlebih dahulu!`);
+                return;
+            }
+
+            if (valX === currentCase.ansX && valY === currentCase.ansY) {
+                playTone('correct');
+                document.getElementById('final-input-x').disabled = true;
+                document.getElementById('final-input-y').disabled = true;
+                document.getElementById('submit-final-values-btn').disabled = true;
+
+                const team = teams[activeTeamIdx];
+                team.streak += 1;
+                team.solved += 1;
+
+                const timeTaken = elapsedSeconds - caseStartTime;
+                const speedBonus = timeTaken <= 45 ? 40 : (timeTaken <= 75 ? 20 : 0);
+                const comboBonus = team.streak >= 3 ? 60 : (team.streak === 2 ? 30 : 0);
+                const heartBonus = missionLives * 10;
+                const earned = 100 + speedBonus + comboBonus + heartBonus;
+
+                team.score += earned;
+                updateComboBadgeUI();
+                updateLeaderboardUI();
+                spawnConfettiBurst();
+                spawnFloatingText(`+${earned} PTS! 🏆`, 'text-emerald-300');
+
+                const bonusNotes = [
+                    `Dasar +100`,
+                    speedBonus > 0 ? `Kilat +${speedBonus}` : '',
+                    comboBonus > 0 ? `Kombo +${comboBonus}` : '',
+                    `Sisa Nyawa +${heartBonus}`
+                ].filter(Boolean).join(' • ');
+
+                showFeedback(true, `🎉 <strong>KASUS TERPECAHKAN! (+${earned} Poin: ${bonusNotes})</strong><br>Himpunan Penyelesaian: <strong>x = ${formatRupiah(currentCase.ansX)}</strong> dan <strong>y = ${formatRupiah(currentCase.ansY)}</strong>.<br><span class="text-slate-200 font-normal">${currentCase.explanation}</span>`);
+
+                setTimeout(() => {
+                    nextTurnOrEndGame();
+                }, 2900);
+            } else {
+                let hintDetail = '';
+                if (valX === currentCase.ansX && valY !== currentCase.ansY) {
+                    hintDetail = `Nilai <strong>x (${formatRupiah(valX)}) sudah benar</strong>, namun nilai <strong>y</strong> belum tepat. Masukkan x = ${valX.toLocaleString('id-ID')} ke Persamaan (1) untuk menghitung y!`;
+                } else if (valY === currentCase.ansY && valX !== currentCase.ansX) {
+                    hintDetail = `Nilai <strong>y (${formatRupiah(valY)}) sudah benar</strong>, namun nilai <strong>x</strong> belum tepat. Masukkan y = ${valY.toLocaleString('id-ID')} ke Persamaan (1) untuk menghitung x!`;
+                } else {
+                    hintDetail = `Periksa kembali pembagian dari persamaan hasil eliminasimu pada kotak hijau di atas, lalu substitusikan ke salah satu struk awal.`;
+                }
+
+                handleMistakePenalty(`❌ <strong>Belum Tepat!</strong> ${hintDetail}`);
+            }
+        }
+
+        function nextTurnOrEndGame() {
+            activeTeamIdx++;
+            if (activeTeamIdx >= teams.length) {
+                activeTeamIdx = 0;
+                currentRound++;
+            }
+
+            if (currentRound > totalRounds) {
+                showVictoryModal();
+            } else {
+                updateLeaderboardUI();
+                loadScenario();
+            }
+        }
+
+        function updateLeaderboardUI() {
+            const list = document.getElementById('leaderboard-list');
+            list.innerHTML = '';
+
+            const sorted = [...teams].sort((a, b) => b.score - a.score);
+            sorted.forEach((t, idx) => {
+                const isCurrent = t.id === teams[activeTeamIdx]?.id;
+                const row = document.createElement('div');
+                row.className = `flex items-center justify-between p-3 rounded-xl border transition-all ${
+                    isCurrent
+                        ? 'bg-sky-500/20 border-sky-400 shadow-glow-sky'
+                        : 'bg-slate-900/70 border-slate-800'
+                }`;
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-heading font-bold text-xs text-slate-400 w-4">#${idx + 1}</span>
+                        <span class="text-lg">${t.avatar}</span>
+                        <div>
+                            <div class="font-heading font-bold text-xs sm:text-sm text-white flex items-center gap-1.5">
+                                ${t.name}
+                                ${t.streak >= 2 ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300">🔥${t.streak}x</span>` : ''}
+                            </div>
+                            <div class="text-[10px] text-slate-400">Kasus Tuntas: ${t.solved}</div>
+                        </div>
+                    </div>
+                    <div class="font-mono font-extrabold text-sm text-sky-300">${t.score} PTS</div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        // ==========================================
+        // 8. VICTORY MODAL & PODIUM
+        // ==========================================
+        function showVictoryModal() {
+            clearInterval(timerInterval);
+            playTone('win');
+
+            const modal = document.getElementById('victory-modal');
+            const ranked = [...teams].sort((a, b) => b.score - a.score);
+
+            document.getElementById('victory-title').textContent = gameMode === 'solo'
+                ? `SKOR AKHIR: ${ranked[0].score} POIN!`
+                : `JUARA: ${ranked[0].name.toUpperCase()}!`;
+
+            const pod1 = document.getElementById('podium-1');
+            const pod2 = document.getElementById('podium-2');
+            const pod3 = document.getElementById('podium-3');
+
+            const t1 = ranked[0];
+            const t2 = ranked[1];
+            const t3 = ranked[2];
+
+            pod1.innerHTML = t1 ? `
+                <div class="text-3xl mb-1 animate-bounce">👑</div>
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/30 border-2 border-amber-400 flex items-center justify-center text-3xl shadow-glow-amber">${t1.avatar}</div>
+                <div class="font-heading font-extrabold text-xs sm:text-sm text-white mt-2 truncate max-w-[105px]">${t1.name}</div>
+                <div class="text-xs font-bold text-amber-400 font-mono">${t1.score} PTS</div>
+                <div class="w-full bg-amber-500/20 border-t-2 border-amber-400 h-20 rounded-t-xl mt-2 flex items-center justify-center font-heading font-black text-2xl text-amber-300">1</div>
+            ` : '';
+
+            pod2.innerHTML = t2 ? `
+                <div class="w-12 h-12 rounded-2xl bg-slate-400/25 border-2 border-slate-300 flex items-center justify-center text-2xl">${t2.avatar}</div>
+                <div class="font-heading font-bold text-xs text-white mt-2 truncate max-w-[95px]">${t2.name}</div>
+                <div class="text-[11px] font-bold text-slate-300 font-mono">${t2.score} PTS</div>
+                <div class="w-full bg-slate-700/40 border-t-2 border-slate-400 h-14 rounded-t-xl mt-2 flex items-center justify-center font-heading font-black text-xl text-slate-300">2</div>
+            ` : '';
+
+            pod3.innerHTML = t3 ? `
+                <div class="w-12 h-12 rounded-2xl bg-amber-700/25 border-2 border-amber-600 flex items-center justify-center text-2xl">${t3.avatar}</div>
+                <div class="font-heading font-bold text-xs text-white mt-2 truncate max-w-[95px]">${t3.name}</div>
+                <div class="text-[11px] font-bold text-amber-500 font-mono">${t3.score} PTS</div>
+                <div class="w-full bg-amber-900/30 border-t-2 border-amber-700 h-10 rounded-t-xl mt-2 flex items-center justify-center font-heading font-black text-lg text-amber-500">3</div>
+            ` : '';
+
+            const ranksList = document.getElementById('final-ranks-list');
+            ranksList.innerHTML = '';
+            ranked.forEach((t, i) => {
+                const item = document.createElement('div');
+                item.className = 'flex items-center justify-between p-2.5 rounded-xl bg-slate-800/70 border border-slate-700 text-xs';
+                item.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="font-heading font-bold text-slate-400 w-5">#${i + 1}</span>
+                        <span class="text-base">${t.avatar}</span>
+                        <div>
+                            <span class="font-heading font-bold text-white">${t.name}</span>
+                            <div class="text-[10px] text-slate-400">Kasus Selesai: ${t.solved}</div>
+                        </div>
+                    </div>
+                    <div class="font-heading font-black text-sky-400 text-sm font-mono">${t.score} PTS</div>
+                `;
+                ranksList.appendChild(item);
+            });
+
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function replaySameMode() {
+            const modal = document.getElementById('victory-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                teams.forEach(t => {
+                    t.score = 0;
+                    t.streak = 0;
+                    t.solved = 0;
+                });
+                activeTeamIdx = 0;
+                currentRound = 1;
+                startElapsedTimer();
+                updateLeaderboardUI();
+                loadScenario();
+            }, 300);
+        }
+
+        function closeVictoryModal() {
+            const modal = document.getElementById('victory-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                resetToSetup();
+            }, 300);
+        }
+    </script>
+</body>
+</html>
